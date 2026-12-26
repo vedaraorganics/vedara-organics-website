@@ -375,3 +375,22 @@ img{transform:none;-webkit-backface-visibility:visible;backface-visibility:visib
  body.has-sticky .wa-float{bottom:74px}
  .marquee-track{animation-duration:34s}
 }
+
+/* Footer compact fix 2026-12-26: no overlap, no extra space */
+footer{margin-top:0}
+footer:before{font-size:96px;bottom:-32px}
+.foot{padding:26px 16px 18px;gap:20px}
+.foot>*{min-width:0;overflow-wrap:break-word}
+.foot h4{margin-bottom:8px}
+.foot a{padding:3px 0;font-size:13.5px;line-height:1.45}
+.foot p{font-size:13px;line-height:1.5}
+.foot-badges{gap:6px;margin-top:10px}
+.foot-badges span{font-size:10.5px;padding:4px 9px}
+footer .disclaimer{font-size:11.5px;line-height:1.45}
+.foot-bottom{padding:11px 14px;font-size:12px;line-height:1.5}
+@media(max-width:560px){
+ .foot{grid-template-columns:1fr 1fr;gap:16px 14px;padding:22px 16px 14px}
+ .foot>div:first-child,.foot>div:last-child{grid-column:1/-1}
+ .foot .logo-name{font-size:18px}
+ footer:before{display:none}
+}
