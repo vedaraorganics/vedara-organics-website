@@ -1,10 +1,12 @@
-document.querySelectorAll('img[data-img]').forEach(i=>{if(window.VEDARA_IMGS&&VEDARA_IMGS[i.dataset.img])i.src=VEDARA_IMGS[i.dataset.img];});
+document.documentElement.classList.add('js-rv');
+document.querySelectorAll('img[data-img]').forEach(i=>{i.loading='eager';i.decoding='async';if(window.VEDARA_IMGS&&VEDARA_IMGS[i.dataset.img]){i.src=VEDARA_IMGS[i.dataset.img];if(i.decode)i.decode().catch(function(){});}});
 var hdr=document.querySelector('header');
 addEventListener('scroll',function(){if(hdr)hdr.classList.toggle('scrolled',scrollY>10);},{passive:true});
 document.querySelectorAll('.burger').forEach(b=>b.onclick=()=>document.querySelector('.menu').classList.toggle('open'));
 document.querySelectorAll('.menu a').forEach(a=>a.onclick=()=>document.querySelector('.menu').classList.remove('open'));
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0,rootMargin:'320px 0px 320px 0px'});
 document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+setTimeout(function(){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});},1600);
 document.querySelectorAll('.faq-q').forEach(q=>q.onclick=()=>{const item=q.parentElement,a=q.nextElementSibling,open=item.classList.contains('open');
 document.querySelectorAll('.faq-item').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-a').style.maxHeight='0px';});
 if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}});
