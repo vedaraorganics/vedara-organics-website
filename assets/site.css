@@ -438,3 +438,18 @@ footer .disclaimer{color:#8fb59c}
  .foot-contact a{display:inline-block;margin-right:14px}
  .foot-bottom{flex-direction:column;gap:7px;padding:12px 14px}
 }
+
+/* Full-site audit fixes 2026-12-26: no broken-image flash, no iOS input zoom,
+   visible keyboard focus, stable image boxes, smooth table scroll on mobile */
+img[data-img]{background:linear-gradient(160deg,#eef6ec,#dcefe0)}
+.hero-arch img,.card .ph img,.showcase .sc-img img,.main-wrap img.main{background:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.thumbs img:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.burger{min-width:44px;min-height:44px}
+.menu{z-index:61}
+.compare{-webkit-overflow-scrolling:touch}
+.order-box select:focus{outline:0;border-color:var(--leaf);box-shadow:0 0 0 4px rgba(34,197,94,.16)}
+@media(max-width:560px){
+ .order-box input,.order-box textarea,.order-box select{font-size:16px}
+ .btn{min-height:44px}
+ .foot a{padding:5px 0}
+}
