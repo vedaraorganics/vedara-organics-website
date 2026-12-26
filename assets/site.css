@@ -52,8 +52,8 @@ header.scrolled{box-shadow:0 10px 30px rgba(6,40,26,.14)}
 .trust{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;font-weight:700;color:#a9d8ba}
 .hero>*{animation:nhUp .8s both}
 .hero-show{position:relative;justify-self:center;width:min(430px,100%)}
-.hero-arch{border-radius:215px 215px 26px 26px;overflow:hidden;border:3px solid rgba(232,201,90,.75);box-shadow:0 34px 70px rgba(0,0,0,.45);aspect-ratio:5/4.1;position:relative}
-.hero-arch img{width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero-arch{border-radius:215px 215px 26px 26px;overflow:hidden;border:3px solid rgba(232,201,90,.75);box-shadow:0 34px 70px rgba(0,0,0,.45);aspect-ratio:5/4.4;position:relative;background:radial-gradient(circle at 50% 42%,rgba(255,243,196,.95) 0 34%,rgba(232,201,90,.35) 52%,transparent 72%),radial-gradient(420px 300px at 50% 0%,#2e9e63,transparent 70%),linear-gradient(165deg,#14532d,#06281a 78%)}
+.hero-arch img{width:100%;height:100%;object-fit:contain;object-position:center;padding:44px 30px 30px;filter:drop-shadow(0 26px 26px rgba(0,0,0,.45));animation:floaty 6s ease-in-out infinite}
 .hero-arch img.swap{position:absolute;inset:0;opacity:0;animation:heroSwap 11s ease-in-out infinite}
 @keyframes heroSwap{0%,42%{opacity:0}52%,88%{opacity:1}100%{opacity:0}}
 .hero-ring{position:absolute;inset:-22px;border:1.5px dashed rgba(232,201,90,.5);border-radius:235px 235px 40px 40px;animation:spinSlow 60s linear infinite;pointer-events:none}
@@ -73,8 +73,8 @@ header.scrolled{box-shadow:0 10px 30px rgba(6,40,26,.14)}
 /* product cards */
 .card{background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 8px 26px rgba(6,40,26,.07);transition:transform .35s cubic-bezier(.2,.8,.3,1.2),box-shadow .35s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-9px);box-shadow:0 26px 50px rgba(6,40,26,.17)}
-.card .ph{position:relative;aspect-ratio:4/3.1;overflow:hidden;background:linear-gradient(160deg,#eef6ec,#dcefe0)}
-.card .ph img{width:100%;height:100%;object-fit:contain;object-position:center;padding:12px;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card .ph{position:relative;aspect-ratio:4/3.1;overflow:hidden;background:radial-gradient(circle at 50% 46%,#fffdf4 0 42%,#e7f3e4 68%,#d3e9d2 100%)}
+.card .ph img{width:100%;height:100%;object-fit:contain;object-position:center;padding:16px;filter:drop-shadow(0 18px 18px rgba(6,40,26,.28));transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .card:hover .ph img{transform:scale(1.08)}
 .chip{position:absolute;top:13px;left:13px;background:rgba(6,40,26,.88);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;padding:6px 12px;border-radius:999px;text-transform:uppercase}
 .pack{position:absolute;top:13px;right:13px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a2003;font-size:11px;font-weight:800;padding:6px 12px;border-radius:999px}
@@ -121,8 +121,8 @@ header.scrolled{box-shadow:0 10px 30px rgba(6,40,26,.14)}
 .step p{color:var(--mut);font-size:14px}
 /* showcase rows */
 .showcase{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:28px;overflow:hidden;margin-bottom:26px;box-shadow:0 24px 52px rgba(6,40,26,.16);background:var(--paper);border:1px solid var(--line)}
-.showcase .sc-img{position:relative;min-height:340px;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(160deg,#eef6ec,#dcefe0)}
-.showcase .sc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;padding:10px;transition:transform .9s}
+.showcase .sc-img{position:relative;min-height:340px;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(circle at 50% 46%,#fffdf4 0 40%,#e7f3e4 66%,#cfe6cd 100%)}
+.showcase .sc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;padding:26px;filter:drop-shadow(0 26px 26px rgba(6,40,26,.32));transition:transform .9s}
 .showcase:hover .sc-img img{transform:scale(1.06)}
 .showcase .sc-txt{padding:38px 40px;display:flex;flex-direction:column;justify-content:center}
 .showcase h3{font-size:clamp(26px,3vw,36px);color:var(--forest);margin:8px 0 10px}
@@ -139,12 +139,12 @@ header.scrolled{box-shadow:0 10px 30px rgba(6,40,26,.14)}
 .crumbs{font-size:13px;color:#a9d8ba}.crumbs a{color:var(--gold2);font-weight:700}
 .product{display:grid;grid-template-columns:1fr 1.05fr;gap:36px;align-items:start}
 .gallery{position:sticky;top:92px}
-.main-wrap{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/3.5;background:linear-gradient(160deg,#eef6ec,#dcefe0);box-shadow:0 26px 54px rgba(6,40,26,.2);border:1px solid var(--line)}
-.main-wrap img.main{width:100%;height:100%;object-fit:contain;object-position:center;padding:16px;transition:opacity .35s,transform .8s}
+.main-wrap{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/3.5;background:radial-gradient(circle at 50% 46%,#fffdf4 0 42%,#e7f3e4 68%,#d3e9d2 100%);box-shadow:0 26px 54px rgba(6,40,26,.2);border:1px solid var(--line)}
+.main-wrap img.main{width:100%;height:100%;object-fit:contain;object-position:center;padding:24px;filter:drop-shadow(0 24px 24px rgba(6,40,26,.3));transition:opacity .35s,transform .8s}
 .main-wrap:hover img.main{transform:scale(1.05)}
 .gchip{position:absolute;top:15px;left:15px;background:rgba(6,40,26,.9);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
 .thumbs{display:flex;gap:11px;margin-top:12px}
-.thumbs img{width:78px;height:78px;object-fit:contain;object-position:center;padding:5px;background:linear-gradient(160deg,#eef6ec,#dcefe0);border-radius:15px;cursor:pointer;border:2.5px solid transparent;opacity:.72;transition:.25s}
+.thumbs img{width:78px;height:78px;object-fit:contain;object-position:center;padding:6px;background:radial-gradient(circle at 50% 46%,#fffdf4,#dcefe0);border-radius:15px;cursor:pointer;border:2.5px solid transparent;opacity:.72;transition:.25s}
 .thumbs img:hover{opacity:1;transform:translateY(-3px)}
 .thumbs img.active{border-color:var(--gold);opacity:1;box-shadow:0 10px 22px rgba(201,162,39,.35)}
 .badges{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}
