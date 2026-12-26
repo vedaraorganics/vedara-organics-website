@@ -12,12 +12,14 @@ Product page form → WhatsApp order message (+91 70276 90991).
 Prices invent nahi ki gayi — "Price WhatsApp par confirm karein" likha hai.
 UPI / COD order confirm karte time.
 
-## GitHub par daalna (Moksh jaisa system)
-1. GitHub par naya repo banao: `vedara-organics-website` (public, GitHub Pages ke liye)
-2. Is folder ki saari files repo root mein push karo
-3. Settings → Pages → Branch: main → Save
-4. Domain confirm karke (vedaraorganics.com vs label wala vedareorganics.com)
-   CNAME file + DNS lagao, sitemap/robots mein domain update karo
+## Live
+- Repo: https://github.com/vedaraorganics/vedara-organics-website (account: vedaraorganics)
+- Site: https://vedaraorganics.github.io/vedara-organics-website/ (GitHub Pages, branch main)
+- Images `assets/images.js` mein base64 embed hain (connector binary JPG nahi leta);
+  asal JPGs local `website/assets/` mein hain, repo mein nahi.
+- Push source folder: `../website-deploy/` (build ke baad website/ se sync, JPG exclude)
+- Domain confirm karke (vedaraorganics.com vs label wala vedareorganics.com)
+  CNAME + DNS lagao, build_website.py mein BASE badlo, sitemap/robots auto update honge
 
 ## Launch se pehle Sagar se confirm
 - [ ] Domain spelling final

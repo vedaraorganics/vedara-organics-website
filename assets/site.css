@@ -71,4 +71,5 @@ footer p{font-size:13.5px}.foot-logo{color:#fff;font-size:20px;font-weight:800;l
  .foot{grid-template-columns:1fr 1fr}section{padding:26px 0}
  .sticky-cta{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:60}
  .sticky-cta .btn{width:100%;padding:14px}
+ body.has-sticky{padding-bottom:80px}
 }

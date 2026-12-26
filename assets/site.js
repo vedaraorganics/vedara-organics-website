@@ -1,5 +1,5 @@
-document.querySelectorAll('img[data-img]').forEach(i=>{if(window.VEDARA_IMGS&&VEDARA_IMGS[i.dataset.img])i.src=VEDARA_IMGS[i.dataset.img];});
 
+document.querySelectorAll('img[data-img]').forEach(i=>{if(window.VEDARA_IMGS&&VEDARA_IMGS[i.dataset.img])i.src=VEDARA_IMGS[i.dataset.img];});
 document.querySelectorAll('.burger').forEach(b=>b.onclick=()=>document.querySelector('.menu').classList.toggle('open'));
 document.querySelectorAll('.faq-q').forEach(q=>q.onclick=()=>{const a=q.nextElementSibling;const open=a.style.maxHeight&&a.style.maxHeight!=='0px';document.querySelectorAll('.faq-a').forEach(x=>x.style.maxHeight='0px');a.style.maxHeight=open?'0px':a.scrollHeight+'px';q.querySelector('span').textContent=open?'+':'−';});
 document.querySelectorAll('.thumbs img').forEach(t=>t.onclick=()=>{document.querySelector('.gallery .main').src=t.src;document.querySelectorAll('.thumbs img').forEach(x=>x.classList.remove('active'));t.classList.add('active');});
