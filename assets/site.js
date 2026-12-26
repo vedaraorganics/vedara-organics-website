@@ -20,5 +20,5 @@ document.querySelectorAll('.pack-opt').forEach(o=>o.onclick=()=>{
 document.querySelectorAll('.pack-opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');
 var q=document.getElementById('qty');if(q)q.value=o.dataset.qty;});
 function orderWA(product){const g=id=>document.getElementById(id).value.trim();
-const lines=['Hello Vedara Organics! I would like to order:','Product: '+product,'Quantity: '+g('qty'),'Name: '+g('name'),'Mobile: '+g('mobile'),'Address: '+g('address'),'Pincode: '+g('pincode'),'Please confirm the price and delivery details.'];
+const lines=['Hello Vedara Organics! I would like to order:','Product: '+product,'Pack: '+g('qty'),'Payment: '+(document.getElementById('payment')?g('payment'):'UPI / COD'),'Name: '+g('name'),'Mobile: '+g('mobile'),'Address: '+g('address'),'Pincode: '+g('pincode'),'Please confirm my order and delivery time. (Free delivery on prepaid UPI; COD ₹79 below ₹999, free on ₹999+.)'];
 window.open('https://wa.me/917027690991?text='+encodeURIComponent(lines.join('\n')),'_blank');}

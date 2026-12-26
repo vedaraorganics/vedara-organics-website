@@ -9,8 +9,10 @@ About, Blog + 3 blog posts, FAQ, Contact, Policies. Sitemap + robots ready.
 
 ## Order system (Phase 1)
 Product page form → WhatsApp order message (+91 70276 90991).
-Prices invent nahi ki gayi — "Price WhatsApp par confirm karein" likha hai.
-UPI / COD order confirm karte time.
+Prices fixed (Sagar, 26 Dec 2026): Ashwagandha ₹449 (MRP ₹799), Musli Gold ₹649 (MRP ₹1,099),
+FIT Shape ₹549 (MRP ₹999). Packs: Ashwa 2=₹799/3=₹1,099, Musli 2=₹1,199/3=₹1,699, FIT 2=₹999/3=₹1,399.
+Combos: FIT+Ashwa ₹899, Ashwa+Musli ₹999, Complete Routine ₹1,499.
+Delivery: prepaid (UPI) FREE; COD ₹79 below ₹999, FREE on ₹999+.
 
 ## Live
 - Repo: https://github.com/vedaraorganics/vedara-organics-website (account: vedaraorganics)
@@ -23,11 +25,11 @@ UPI / COD order confirm karte time.
 
 ## Launch se pehle Sagar se confirm
 - [ ] Domain spelling final
-- [ ] Teeno products ki price/MRP (phir price block add hoga)
+- [x] Teeno products ki price/MRP — fixed aur website par live (26 Dec 2026)
 - [ ] Ingredients mg ke saath, capsule strength
 - [ ] Real product photos (abhi AI renders hain, optimized karke lagaye hain)
 - [ ] Logo transparent PNG (abhi 🌿 leaf + text logo hai)
-- [ ] Delivery areas / charge / return policy final
+- [ ] Delivery areas/time final (charge policy live: prepaid free, COD ₹79 <₹999, free ₹999+)
 
 ## Rebuild
 `python3 ../build_website.py` — saari pages dobara generate ho jayengi.
