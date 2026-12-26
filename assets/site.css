@@ -257,3 +257,121 @@ img{-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:tran
 .card .ph img,.showcase .sc-img img,.main-wrap img.main,.hero-arch img{filter:none}
 @media(hover:none){.card:hover,.concern:hover{transform:none}.card:hover .ph img,.showcase:hover .sc-img img,.spot-card:hover img,.main-wrap:hover img.main{transform:none}}
 @media(max-width:900px){.hero-arch img,.float-card,.step b,.wa-float{animation:none}.hero .blob,.hero-ring{display:none}header{background:rgba(251,247,236,.97)}}
+
+/* Compact + anti-flicker 2026-12-26 (Sagar: Moksh jaisa compact, fonts chhote, extra space khatm) */
+body{font-size:14.5px;line-height:1.5}
+section{padding:30px 0}
+.wrap{padding:0 16px}
+.topbar{font-size:11px;padding:5px 10px;animation:none}
+.nav{padding:8px 16px;gap:18px}
+.logo-mark{width:36px;height:36px;font-size:18px}
+.logo-name{font-size:20px}
+.menu{font-size:13.5px;gap:18px}
+.btn{font-size:13.5px;padding:10px 19px;box-shadow:0 7px 17px rgba(10,61,38,.26)}
+.btn:after{display:none}
+.hero .wrap{gap:24px;padding:36px 16px 42px}
+.hero h1{font-size:clamp(30px,4.6vw,48px);margin:13px 0 10px}
+.hero p{font-size:15px}
+.hero .cta{gap:10px;margin:18px 0 15px}
+.eyebrow{font-size:10.5px;padding:6px 12px}
+.trust{gap:13px;font-size:12.5px}
+.hero-arch img{padding:30px 22px 22px}
+.hero-arch img.swap{display:none}
+.float-card{padding:9px 12px;font-size:12px}
+.marquee{padding:7px 0;font-size:12px}
+.kicker{font-size:10.5px}
+.sec-head{margin:0 auto 20px}
+.sec-head h2{font-size:clamp(24px,3.2vw,32px);margin:6px 0}
+.grid3,.grid2,.spot,.steps{gap:16px}
+.card{border-radius:19px}
+.card .ph{aspect-ratio:4/2.95}
+.card .ph img{padding:12px}
+.card .pad{padding:15px 16px 16px}
+.card h3{font-size:19px;margin:4px 0 5px}
+.card p{font-size:13.5px}
+.mini{margin:9px 0;font-size:13px}
+.concern,.step{padding:18px 17px;border-radius:18px}
+.concern .ic{font-size:27px;margin-bottom:7px}
+.concern h3,.step h3{font-size:18px}
+.concern p,.step p{font-size:13.5px}
+.step b{width:42px;height:42px;font-size:19px;margin-bottom:9px}
+.stats{gap:10px;margin-top:18px;align-items:start}
+.stat{padding:11px 6px;border-radius:14px;height:auto}
+.stat b{font-size:20px;line-height:1.15;white-space:nowrap}
+.stat span{font-size:10px;letter-spacing:.05em;white-space:nowrap}
+.spot-card{border-radius:19px;aspect-ratio:4/3}
+.spot-card .ov{padding:38px 16px 15px}
+.spot-card h3{font-size:20px}
+.band{border-radius:22px}
+.band>div{padding:26px 28px}
+.band h2{font-size:clamp(23px,3vw,31px);margin:6px 0 10px}
+.band img{min-height:240px}
+.showcase{border-radius:22px;margin-bottom:18px}
+.showcase .sc-img{min-height:270px}
+.showcase .sc-img img{padding:18px}
+.showcase .sc-txt{padding:26px 28px}
+.showcase h3{font-size:clamp(22px,2.6vw,30px);margin:6px 0 8px}
+.num-list{margin:12px 0 15px}
+.num-list li{padding:6px 0 6px 38px;font-size:14px}
+.page-hero{padding:28px 0 30px}
+.page-hero h1{font-size:clamp(26px,4vw,38px)}
+.page-hero p{margin-top:7px;font-size:14.5px}
+.product{gap:26px}
+.main-wrap{border-radius:20px;aspect-ratio:4/3.25}
+.main-wrap img.main{padding:17px}
+.thumbs{gap:9px;margin-top:9px}
+.thumbs img{width:64px;height:64px;border-radius:12px}
+.badges{margin:9px 0}
+.badge{font-size:11.5px;padding:5px 11px}
+.benefits{margin:11px 0}
+.benefits li{padding:6px 0 6px 29px;font-size:14px}
+.order-box{border-radius:19px;padding:18px;margin-top:15px}
+.order-box:before{animation:none}
+.order-box h3{font-size:19px}
+.pack-row{gap:8px;margin:12px 0}
+.pack-opt{padding:10px 5px;border-radius:13px}
+.pack-opt b{font-size:14px}
+.order-box label{margin:10px 0 4px;font-size:11.5px}
+.order-box input,.order-box textarea{padding:10px 12px;font-size:14px;border-radius:11px}
+.order-box form .btn{margin-top:14px;font-size:14.5px;padding:12px}
+.tabs{gap:7px;margin:24px 0 0}
+.tab-btn{padding:8px 15px;font-size:13px}
+.tab-pane{border-radius:18px;padding:20px 22px;margin-top:12px}
+.tab-pane h3{font-size:20px}
+.routine{gap:11px;margin-top:13px}
+.routine>div{padding:14px 12px;border-radius:14px}
+.compare td{padding:11px 14px;font-size:14px}
+.compare th{padding:12px 14px}
+.faq-q{font-size:14.5px;padding:14px 17px}
+.faq-a p{padding:0 17px 15px}
+.cta-band{border-radius:22px;padding:30px 22px}
+.cta-band h2{font-size:clamp(23px,3vw,31px);margin-bottom:8px}
+.cta-band p{margin:0 auto 16px}
+.info-card{border-radius:18px;padding:20px}
+.info-card h3{font-size:19px}
+.prose{border-radius:19px;padding:24px 26px}
+.prose h2{font-size:21px;margin:17px 0 7px}
+.foot{gap:24px;padding:32px 16px 22px}
+.foot h4{margin-bottom:10px}
+.foot p{font-size:13.5px}
+.foot-bottom{padding:13px;font-size:12.5px}
+.wa-float{width:50px;height:50px;font-size:23px;right:15px;bottom:15px;animation:none}
+/* flicker: no reveal-hide, no image layer/transition repaint */
+html.js-rv .rv,.rv{opacity:1!important;transform:none!important;transition:none!important}
+img{transform:none;-webkit-backface-visibility:visible;backface-visibility:visible}
+.card .ph img,.showcase .sc-img img,.spot-card img,.main-wrap img.main,.thumbs img{transition:none}
+.card,.concern{transition:none}
+@media(max-width:900px){.showcase .sc-img{min-height:230px}.gallery{top:auto}}
+@media(max-width:560px){
+ section{padding:24px 0}
+ .hero h1{font-size:31px}
+ .hero .wrap{padding:28px 16px 34px}
+ .showcase .sc-txt{padding:20px 18px}
+ .band>div{padding:21px 19px}
+ .prose{padding:19px 17px}
+ .tab-pane{padding:17px}
+ .sticky-cta .btn{padding:12px;font-size:14px}
+ body.has-sticky{padding-bottom:64px}
+ body.has-sticky .wa-float{bottom:74px}
+ .marquee-track{animation-duration:34s}
+}
