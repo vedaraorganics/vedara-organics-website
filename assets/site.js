@@ -1,8 +1,22 @@
-
 document.querySelectorAll('img[data-img]').forEach(i=>{if(window.VEDARA_IMGS&&VEDARA_IMGS[i.dataset.img])i.src=VEDARA_IMGS[i.dataset.img];});
+var hdr=document.querySelector('header');
+addEventListener('scroll',function(){if(hdr)hdr.classList.toggle('scrolled',scrollY>10);},{passive:true});
 document.querySelectorAll('.burger').forEach(b=>b.onclick=()=>document.querySelector('.menu').classList.toggle('open'));
-document.querySelectorAll('.faq-q').forEach(q=>q.onclick=()=>{const a=q.nextElementSibling;const open=a.style.maxHeight&&a.style.maxHeight!=='0px';document.querySelectorAll('.faq-a').forEach(x=>x.style.maxHeight='0px');a.style.maxHeight=open?'0px':a.scrollHeight+'px';q.querySelector('span').textContent=open?'+':'−';});
-document.querySelectorAll('.thumbs img').forEach(t=>t.onclick=()=>{document.querySelector('.gallery .main').src=t.src;document.querySelectorAll('.thumbs img').forEach(x=>x.classList.remove('active'));t.classList.add('active');});
-function orderWA(product){const f=document.getElementById('orderForm');const g=id=>document.getElementById(id).value.trim();
-const msg=`Namaste Vedara Organics! Mujhe order karna hai:%0AProduct: ${encodeURIComponent(product)}%0AQuantity: ${encodeURIComponent(g('qty'))}%0ANaam: ${encodeURIComponent(g('name'))}%0AMobile: ${encodeURIComponent(g('mobile'))}%0AAddress: ${encodeURIComponent(g('address'))}%0APincode: ${encodeURIComponent(g('pincode'))}%0APrice aur delivery details confirm kar dijiye.`;
-window.open('https://wa.me/917027690991?text='+msg,'_blank');}
+document.querySelectorAll('.menu a').forEach(a=>a.onclick=()=>document.querySelector('.menu').classList.remove('open'));
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+document.querySelectorAll('.faq-q').forEach(q=>q.onclick=()=>{const item=q.parentElement,a=q.nextElementSibling,open=item.classList.contains('open');
+document.querySelectorAll('.faq-item').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-a').style.maxHeight='0px';});
+if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}});
+document.querySelectorAll('.thumbs img').forEach(t=>t.onclick=()=>{const m=document.querySelector('.gallery .main');
+m.style.opacity='0';setTimeout(function(){m.src=t.src;m.style.opacity='1';},180);
+document.querySelectorAll('.thumbs img').forEach(x=>x.classList.remove('active'));t.classList.add('active');});
+document.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+document.querySelectorAll('.tab-pane').forEach(p=>p.classList.toggle('sel',p.id===b.dataset.tab));});
+document.querySelectorAll('.pack-opt').forEach(o=>o.onclick=()=>{
+document.querySelectorAll('.pack-opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');
+var q=document.getElementById('qty');if(q)q.value=o.dataset.qty;});
+function orderWA(product){const g=id=>document.getElementById(id).value.trim();
+const lines=['Hello Vedara Organics! I would like to order:','Product: '+product,'Quantity: '+g('qty'),'Name: '+g('name'),'Mobile: '+g('mobile'),'Address: '+g('address'),'Pincode: '+g('pincode'),'Please confirm the price and delivery details.'];
+window.open('https://wa.me/917027690991?text='+encodeURIComponent(lines.join('\n')),'_blank');}
