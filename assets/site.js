@@ -143,7 +143,7 @@ function orderWA(product){
     var list=document.getElementById('ordersList'),count=document.getElementById('profileOrdersCount');
     if(count)count.textContent=orders.length?('('+orders.length+')'):'';
     if(!list)return;
-    if(!orders.length){list.innerHTML='<p class="orders-empty">Abhi koi order nahi hai. Order place karne ke baad yahan dikhega.</p>';return;}
+    if(!orders.length){list.innerHTML='<p class="orders-empty">No orders yet. Your orders will appear here after you place one.</p>';return;}
     list.innerHTML=orders.map(function(o){
       var items=o.items.map(function(i){return esc(i.name)+' — '+esc(i.variant)+' × '+i.qty;}).join('<br>');
       var track='Hello Vedara Organics! Please share tracking status for my order '+o.id+' (Total '+money(o.total)+').';
@@ -164,9 +164,9 @@ function orderWA(product){
     if(gate){gate.hidden=complete;
       var gb=gate.querySelector('b'),gp=gate.querySelector('p'),gbtn=document.getElementById('completeProfileBtn');
       if(gb)gb.textContent=!signedIn()?'🔐 Sign In required':'🔐 Profile required';
-      if(gp)gp.textContent=!signedIn()?'Checkout aur order complete karne ke liye pehle sign in karo.':'Checkout ke liye apni profile details save karo.';
-      if(gbtn)gbtn.textContent=!signedIn()?'Sign In Karo →':'Complete Profile →';}
-    if(btn){btn.textContent=complete?'💬 Checkout on WhatsApp':(!signedIn()?'🔐 Sign In Karo':'🔐 Profile Complete Karo');btn.classList.toggle('checkout-locked',!complete);}
+      if(gp)gp.textContent=!signedIn()?'Please sign in to complete checkout.':'Please save your profile details to complete checkout.';
+      if(gbtn)gbtn.textContent=!signedIn()?'Sign In →':'Complete Profile →';}
+    if(btn){btn.textContent=complete?'💬 Checkout on WhatsApp':(!signedIn()?'🔐 Sign In':'🔐 Complete Profile');btn.classList.toggle('checkout-locked',!complete);}
     return complete;
   }
   function renderCart(){
@@ -286,13 +286,13 @@ function orderWA(product){
   if(clearProfile)clearProfile.onclick=function(){
     profile={};remove(userKey(PROFILE_KEY));
     ['profileName','profileMobile','profileAddress','profilePincode','cartName','cartMobile','cartAddress','cartPincode','name','mobile','address','pincode'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
-    fillProfileFields();renderCart();var saved=document.getElementById('profileSaved');if(saved)saved.textContent='Saved profile deleted. Checkout ke liye dobara profile save karo.';
+    fillProfileFields();renderCart();var saved=document.getElementById('profileSaved');if(saved)saved.textContent='Saved profile deleted. Please save your profile again to check out.';
     showToast('Profile deleted');
   };
   var checkout=document.getElementById('cartCheckout');
   if(checkout)checkout.onsubmit=function(e){
     e.preventDefault();if(!cart.length)return;
-    if(!signedIn()||!profileComplete()){pendingCheckout=true;showToast(!signedIn()?'Pehle Sign In karo':'Pehle Profile complete karo');fillProfileFields();openDrawer(profileDrawer);return;}
+    if(!signedIn()||!profileComplete()){pendingCheckout=true;showToast(!signedIn()?'Please sign in first':'Please complete your profile first');fillProfileFields();openDrawer(profileDrawer);return;}
     var details=validateDetails('cart');if(!details)return;
     profile=details;write(userKey(PROFILE_KEY),profile);fillProfileFields();
     var subtotal=cartSubtotal(),pay=payment?payment.value:'UPI / Prepaid';
@@ -310,7 +310,7 @@ function orderWA(product){
       'Payment: '+pay,'','Name: '+details.name,'Mobile: '+details.mobile,'Address: '+details.address,'Pincode: '+details.pincode,'','Please confirm my order and delivery time.');
     window.open('https://wa.me/917027690991?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
     cart=[];saveCart();renderCart();renderOrders();
-    showToast('Order placed ✓ Cart clear ho gayi');
+    showToast('Order placed ✓ Cart cleared');
   };
   window.vedaraSaveProfile=function(details){profile=details;write(userKey(PROFILE_KEY),profile);fillProfileFields();};
   function authStatus(msg){var el=document.getElementById('authStatus');if(el)el.textContent=msg||'';}
@@ -334,17 +334,17 @@ function orderWA(product){
   }
   function afterSignIn(){
     loadUserData();renderAuth();authStatus('');
-    showToast('Sign in ho gaya ✓');
+    showToast('Signed in ✓');
     if(pendingCheckout&&profileComplete()){pendingCheckout=false;openDrawer(cartDrawer);}
   }
   var googleBtn=document.getElementById('googleSignInBtn');
   if(googleBtn)googleBtn.onclick=function(){
-    if(!authConfigured)return authStatus('Google sign-in setup abhi pending hai.');
-    authStatus('Google sign-in khul raha hai…');
+    if(!authConfigured)return authStatus('Google sign-in setup is pending.');
+    authStatus('Opening Google sign-in…');
     firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(err){
       if(err.code==='auth/popup-blocked'||err.code==='auth/operation-not-supported-in-this-environment'||err.code==='auth/popup-closed-by-user'){
-        authStatus('Google sign-in is browser mein block ho raha hai. Website ko Safari/Chrome mein kholkar try karo, ya Mobile/Email se sign in karo.');
-      }else authStatus('Google sign-in nahi hua: '+err.message);
+        authStatus('Google sign-in is blocked in this browser. Please open the website in Safari/Chrome, or sign in with Mobile/Email.');
+      }else authStatus('Google sign-in failed: '+err.message);
     });
   };
   var emailBtn=document.getElementById('emailSignInBtn'),phoneBtn=document.getElementById('mobileSignInBtn');
@@ -354,42 +354,42 @@ function orderWA(product){
   if(emailToggle)emailToggle.onclick=function(){
     emailCreateMode=!emailCreateMode;
     document.getElementById('emailAuthSubmit').textContent=emailCreateMode?'Create Account':'Sign In';
-    emailToggle.textContent=emailCreateMode?'Already account hai? Sign in karo':'New customer? Create account';
+    emailToggle.textContent=emailCreateMode?'Already have an account? Sign in':'New customer? Create account';
   };
   var emailForm=document.getElementById('emailAuthForm');
   if(emailForm)emailForm.onsubmit=function(e){
     e.preventDefault();
-    if(!authConfigured)return authStatus('Email sign-in setup abhi pending hai.');
+    if(!authConfigured)return authStatus('Email sign-in setup is pending.');
     var email=document.getElementById('authEmail').value.trim(),pass=document.getElementById('authPassword').value;
-    if(!email||pass.length<6)return authStatus('Sahi email aur kam se kam 6 character ka password daalo.');
-    authStatus(emailCreateMode?'Account ban raha hai…':'Sign in ho raha hai…');
+    if(!email||pass.length<6)return authStatus('Enter a valid email and a password of at least 6 characters.');
+    authStatus(emailCreateMode?'Creating your account…':'Signing in…');
     var action=emailCreateMode?firebase.auth().createUserWithEmailAndPassword(email,pass):firebase.auth().signInWithEmailAndPassword(email,pass);
-    action.catch(function(err){authStatus('Sign in nahi hua: '+err.message);});
+    action.catch(function(err){authStatus('Sign-in failed: '+err.message);});
   };
   var phoneForm=document.getElementById('phoneAuthForm');
   if(phoneForm)phoneForm.onsubmit=function(e){
     e.preventDefault();
-    if(!authConfigured)return authStatus('Mobile OTP sign-in setup abhi pending hai.');
+    if(!authConfigured)return authStatus('Mobile OTP sign-in setup is pending.');
     var mobile=cleanMobile(document.getElementById('authPhone').value);
-    if(!/^[6-9]\d{9}$/.test(mobile))return authStatus('Sahi 10-digit mobile number daalo.');
-    authStatus('OTP bheja ja raha hai…');
+    if(!/^[6-9]\d{9}$/.test(mobile))return authStatus('Enter a valid 10-digit mobile number.');
+    authStatus('Sending OTP…');
     if(!window.vedaraRecaptcha)window.vedaraRecaptcha=new firebase.auth.RecaptchaVerifier('recaptchaBox',{size:'invisible'});
     firebase.auth().signInWithPhoneNumber('+91'+mobile,window.vedaraRecaptcha).then(function(result){
       confirmationResult=result;document.getElementById('otpBox').hidden=false;
-      authStatus('OTP bhej diya hai. Code daalkar verify karo.');document.getElementById('authOtp').focus();
-    }).catch(function(err){authStatus('OTP nahi gaya: '+err.message);});
+      authStatus('OTP sent. Enter the code to verify.');document.getElementById('authOtp').focus();
+    }).catch(function(err){authStatus('Could not send OTP: '+err.message);});
   };
   var verifyOtp=document.getElementById('verifyOtpBtn');
   if(verifyOtp)verifyOtp.onclick=function(){
     var code=document.getElementById('authOtp').value.trim();
-    if(!confirmationResult)return authStatus('Pehle OTP bhejo.');
-    if(code.length!==6)return authStatus('6-digit OTP daalo.');
-    confirmationResult.confirm(code).catch(function(){authStatus('OTP galat hai, dobara check karo.');});
+    if(!confirmationResult)return authStatus('Please send the OTP first.');
+    if(code.length!==6)return authStatus('Enter the 6-digit OTP.');
+    confirmationResult.confirm(code).catch(function(){authStatus('Incorrect OTP. Please check and try again.');});
   };
   function doSignOut(switching){
     if(!authConfigured)return;
     firebase.auth().signOut().then(function(){
-      showToast(switching?'Profile switch karo':'Sign out ho gaya');
+      showToast(switching?'Switch your profile':'Signed out');
       openDrawer(profileDrawer);
     });
   }
@@ -398,7 +398,7 @@ function orderWA(product){
   if(switchBtn)switchBtn.onclick=function(){doSignOut(true);};
   if(authConfigured&&window.firebase){
     firebase.initializeApp(FIREBASE_CONFIG);
-    firebase.auth().getRedirectResult().catch(function(err){authStatus('Sign in nahi hua: '+err.message);});
+    firebase.auth().getRedirectResult().catch(function(err){authStatus('Sign-in failed: '+err.message);});
     firebase.auth().onAuthStateChanged(function(user){
       var wasSignedIn=!!currentUser;currentUser=user;authReady=true;
       if(user){afterSignIn();}
