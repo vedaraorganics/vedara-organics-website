@@ -29,6 +29,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px;borde
 <div id="loginBox" class="card">
 <h2>Admin Sign In</h2><p class="mut">Only the Vedara Organics admin account can open this panel.</p>
 <button id="googleBtn" class="gold" style="width:100%">Sign in with Google</button>
+<p class="mut">If Google sign-in shows an error in this in-app browser, open this page in Safari/Chrome, or use email sign-in below.</p>
+<label>Admin Email</label><input id="adminEmailInput" type="email" value="vedaraorganics@gmail.com">
+<label>Password</label><input id="adminPassword" type="password" placeholder="Your admin password">
+<button id="emailBtn" style="width:100%;margin-top:12px">Sign in with Email</button>
+<button id="createEmailBtn" class="grey" style="width:100%;margin-top:8px">First time? Create Admin Password</button>
 <p class="mut" id="loginStatus"></p></div>
 
 <div id="panel" class="hidden">
@@ -108,6 +113,17 @@ function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';setTi
 $('googleBtn').onclick=function(){$('loginStatus').textContent='Opening Google sign-in…';
  firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){$('loginStatus').textContent='Sign-in failed: '+e.message;});};
 $('signOutBtn').onclick=function(){firebase.auth().signOut();};
+$('emailBtn').onclick=function(){
+ var email=$('adminEmailInput').value.trim(),pass=$('adminPassword').value;
+ if(email!==ADMIN_EMAIL)return $('loginStatus').textContent='Only '+ADMIN_EMAIL+' can open this panel.';
+ firebase.auth().signInWithEmailAndPassword(email,pass).catch(function(e){$('loginStatus').textContent='Sign-in failed: '+e.message;});
+};
+$('createEmailBtn').onclick=function(){
+ var email=$('adminEmailInput').value.trim(),pass=$('adminPassword').value;
+ if(email!==ADMIN_EMAIL)return $('loginStatus').textContent='Only '+ADMIN_EMAIL+' can open this panel.';
+ if(pass.length<6)return $('loginStatus').textContent='Password must be at least 6 characters.';
+ firebase.auth().createUserWithEmailAndPassword(email,pass).catch(function(e){$('loginStatus').textContent=e.message;});
+};
 document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){
  document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');
  ['dashboard','orders','products','coupons','customers','queries','settings'].forEach(function(t){$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab);});};});
