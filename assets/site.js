@@ -338,8 +338,8 @@ function orderWA(product){
     if(!authConfigured)return authStatus('Google sign-in setup abhi pending hai.');
     authStatus('Google sign-in khul raha hai…');
     firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(err){
-      if(err.code==='auth/popup-blocked'||err.code==='auth/operation-not-supported-in-this-environment'){
-        firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider());
+      if(err.code==='auth/popup-blocked'||err.code==='auth/operation-not-supported-in-this-environment'||err.code==='auth/popup-closed-by-user'){
+        authStatus('Google sign-in is browser mein block ho raha hai. Website ko Safari/Chrome mein kholkar try karo, ya Mobile/Email se sign in karo.');
       }else authStatus('Google sign-in nahi hua: '+err.message);
     });
   };
