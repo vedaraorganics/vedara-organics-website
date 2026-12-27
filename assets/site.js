@@ -121,6 +121,10 @@ function orderWA(product){
   }
   function setField(id,value){var el=document.getElementById(id);if(el&&value)el.value=value;}
   function fillProfileFields(){
+    if(currentUser){
+      if(!profile.name&&currentUser.displayName)profile.name=currentUser.displayName;
+      if(!profile.mobile&&currentUser.phoneNumber)profile.mobile=cleanMobile(currentUser.phoneNumber);
+    }
     setField('profileName',profile.name);setField('profileMobile',profile.mobile);
     setField('profileAddress',profile.address);setField('profilePincode',profile.pincode);
     setField('cartName',profile.name);setField('cartMobile',profile.mobile);
