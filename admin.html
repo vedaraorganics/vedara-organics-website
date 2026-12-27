@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Panel — Vedara Organics</title><meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f3f7f2;color:#173324}
+header{background:#0c3b2e;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0}header small{opacity:.85}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 14px;background:#0e6b4a;color:#fff;font-weight:700}
+button.gold{background:#d9a441;color:#231a00}button.grey{background:#e4ece4;color:#173324}button.red{background:#b3261e}
+input,select,textarea{font:inherit;width:100%;padding:10px;border:1.5px solid #cfdccf;border-radius:10px;background:#fff}
+label{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#47614f;display:block;margin:10px 0 4px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tabs button{background:#fff;color:#173324;border:1.5px solid #cfdccf}.tabs button.on{background:#0e6b4a;color:#fff}
+.card{background:#fff;border:1px solid #dfe9df;border-radius:16px;padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#fff;border:1px solid #dfe9df;border-radius:16px;padding:16px}.stat b{font-size:26px;display:block}.stat span{color:#5b7160;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row .narrow{flex:0 0 auto}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;background:#fff1bd;color:#7a5b00;font-size:12px;font-weight:800}
+.mut{color:#5b7160;font-size:13.5px;line-height:1.55}.hidden{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px;border-bottom:1px solid #e6efe6;text-align:left;vertical-align:top}
+#loginBox{max-width:420px;margin:60px auto;text-align:center}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0c3b2e;color:#fff;padding:12px 18px;border-radius:999px;display:none;z-index:9}
+@media(max-width:640px){.row>*{flex:1 1 100%}}
+</style></head><body>
+<header><div><h1>🌿 Vedara Organics — Admin Panel</h1><small id="adminEmail">Please sign in</small></div>
+<div class="row narrow"><a href="index.html" style="color:#fff;font-weight:700">View Website</a><button id="signOutBtn" class="grey hidden">Sign Out</button></div></header>
+
+<div class="wrap">
+<div id="loginBox" class="card">
+<h2>Admin Sign In</h2><p class="mut">Only the Vedara Organics admin account can open this panel.</p>
+<button id="googleBtn" class="gold" style="width:100%">Sign in with Google</button>
+<p class="mut" id="loginStatus"></p></div>
+
+<div id="panel" class="hidden">
+<nav class="tabs">
+<button data-tab="dashboard" class="on">📊 Dashboard</button>
+<button data-tab="orders">📦 Orders</button>
+<button data-tab="products">🌿 Products</button>
+<button data-tab="coupons">🎟️ Coupons</button>
+<button data-tab="customers">👥 Customers</button>
+<button data-tab="queries">💬 Queries</button>
+<button data-tab="settings">⚙️ Settings</button>
+</nav>
+
+<section id="tab-dashboard">
+<div class="grid">
+<div class="stat"><b id="statOrders">0</b><span>Total Orders</span></div>
+<div class="stat"><b id="statPending">0</b><span>Pending Orders</span></div>
+<div class="stat"><b id="statRevenue">₹0</b><span>Total Order Value</span></div>
+<div class="stat"><b id="statProducts">0</b><span>Live Products</span></div>
+<div class="stat"><b id="statQueries">0</b><span>Open Queries</span></div>
+</div>
+<div class="card"><h3>How it works</h3><p class="mut">Orders placed on the website appear here instantly. Change an order status or tracking ID and the customer sees it live in My Orders. Product price, stock and active/inactive changes go live on the website immediately. Coupons created here work in the website cart.</p></div>
+</section>
+
+<section id="tab-orders" class="hidden"><div class="card"><h3>Orders</h3>
+<label>Filter by status</label><select id="orderFilter"><option value="">All Orders</option><option>Pending</option><option>Confirmed</option><option>Packed</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option></select>
+<div id="ordersList" style="margin-top:14px"></div></div></section>
+
+<section id="tab-products" class="hidden">
+<div class="card"><h3>Add / Update Product</h3>
+<input type="hidden" id="prodId">
+<label>Product Name</label><input id="prodName" placeholder="e.g. Pure Ashwagandha Capsules">
+<div class="row"><div><label>Price (₹)</label><input id="prodPrice" type="number" min="1"></div>
+<div><label>MRP (₹)</label><input id="prodMrp" type="number" min="0"></div>
+<div><label>Stock</label><input id="prodStock" type="number" min="0" value="100"></div></div>
+<label>Short Description</label><textarea id="prodDesc" rows="2"></textarea>
+<label>Image URL (optional)</label><input id="prodImage" placeholder="https://...">
+<label>Status</label><select id="prodActive"><option value="true">Active — show on website</option><option value="false">Inactive — hide from website</option></select>
+<div class="row" style="margin-top:14px"><button id="saveProductBtn">Save Product</button><button id="seedProductsBtn" class="gold">Import Current Website Products</button><button id="clearProductBtn" class="grey">Clear Form</button></div>
+</div>
+<div class="card"><h3>Products</h3><div id="productsList"></div></div></section>
+
+<section id="tab-coupons" class="hidden">
+<div class="card"><h3>Create Coupon</h3>
+<div class="row"><div><label>Coupon Code</label><input id="couponCode" placeholder="e.g. WELCOME10" style="text-transform:uppercase"></div>
+<div><label>Discount %</label><input id="couponPercent" type="number" min="1" max="90"></div>
+<div><label>Minimum Order (₹)</label><input id="couponMin" type="number" min="0" value="0"></div></div>
+<label>Status</label><select id="couponActive"><option value="true">Active</option><option value="false">Inactive</option></select>
+<button id="saveCouponBtn" style="margin-top:14px">Save Coupon</button></div>
+<div class="card"><h3>Coupons</h3><div id="couponsList"></div></div></section>
+
+<section id="tab-customers" class="hidden"><div class="card"><h3>Customers</h3><div id="customersList"></div></div></section>
+
+<section id="tab-queries" class="hidden"><div class="card"><h3>Customer Queries</h3><div id="queriesList"></div></div></section>
+
+<section id="tab-settings" class="hidden"><div class="card"><h3>Store Settings</h3>
+<div class="row"><div><label>COD Delivery Charge (₹)</label><input id="setCodCharge" type="number" value="79"></div>
+<div><label>Free COD Above (₹)</label><input id="setFreeCod" type="number" value="999"></div></div>
+<label>Announcement Bar Text</label><input id="setAnnouncement" placeholder="FREE delivery on prepaid orders">
+<button id="saveSettingsBtn" style="margin-top:14px">Save Settings</button>
+<p class="mut">Settings apply live on the website cart and top bar.</p></div></section>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+var CONFIG={apiKey:'AIzaSyCBBYGV1CUYyd1Rf3IeCeNblhy6CB5I-B4',authDomain:'vedara-organics-388ff.firebaseapp.com',projectId:'vedara-organics-388ff',storageBucket:'vedara-organics-388ff.firebasestorage.app',messagingSenderId:'176303742971',appId:'1:176303742971:web:90ea84d5d18d5d4fcbf55e'};
+var ADMIN_EMAIL='vedaraorganics@gmail.com';
+firebase.initializeApp(CONFIG);
+var db=firebase.firestore(),orders=[],products=[],coupons=[],queries=[];
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function money(n){return '₹'+Number(n||0).toLocaleString('en-IN');}
+function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none';},2600);}
+$('googleBtn').onclick=function(){$('loginStatus').textContent='Opening Google sign-in…';
+ firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){$('loginStatus').textContent='Sign-in failed: '+e.message;});};
+$('signOutBtn').onclick=function(){firebase.auth().signOut();};
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');
+ ['dashboard','orders','products','coupons','customers','queries','settings'].forEach(function(t){$('tab-'+t).classList.toggle('hidden',t!==b.dataset.tab);});};});
+
+firebase.auth().onAuthStateChanged(function(user){
+ if(!user){$('loginBox').classList.remove('hidden');$('panel').classList.add('hidden');$('signOutBtn').classList.add('hidden');$('adminEmail').textContent='Please sign in';return;}
+ if(user.email!==ADMIN_EMAIL){$('loginStatus').textContent='This account ('+user.email+') is not the admin. Please sign in with '+ADMIN_EMAIL;firebase.auth().signOut();return;}
+ $('loginBox').classList.add('hidden');$('panel').classList.remove('hidden');$('signOutBtn').classList.remove('hidden');
+ $('adminEmail').textContent='Signed in as '+user.email;startListeners();
+});
+function startListeners(){
+ db.collection('orders').orderBy('createdAt','desc').onSnapshot(function(s){orders=s.docs.map(function(d){var o=d.data();o._id=d.id;return o;});renderOrders();renderStats();renderCustomers();},function(e){toast('Orders error: '+e.message);});
+ db.collection('products').onSnapshot(function(s){products=s.docs.map(function(d){var p=d.data();p._id=d.id;return p;});renderProducts();renderStats();});
+ db.collection('coupons').onSnapshot(function(s){coupons=s.docs.map(function(d){var c=d.data();c._id=d.id;return c;});renderCoupons();});
+ db.collection('queries').orderBy('createdAt','desc').onSnapshot(function(s){queries=s.docs.map(function(d){var q=d.data();q._id=d.id;return q;});renderQueries();renderStats();},function(){});
+ db.collection('settings').doc('store').get().then(function(d){if(d.exists){var s=d.data();$('setCodCharge').value=s.codCharge!=null?s.codCharge:79;$('setFreeCod').value=s.freeCodAbove!=null?s.freeCodAbove:999;$('setAnnouncement').value=s.announcement||'';}});
+}
+function renderStats(){
+ $('statOrders').textContent=orders.length;
+ $('statPending').textContent=orders.filter(function(o){return (o.status||'Pending')==='Pending';}).length;
+ $('statRevenue').textContent=money(orders.filter(function(o){return o.status!=='Cancelled';}).reduce(function(a,o){return a+Number(o.total||0);},0));
+ $('statProducts').textContent=products.filter(function(p){return p.active!==false;}).length;
+ $('statQueries').textContent=queries.filter(function(q){return q.status!=='Closed';}).length;
+}
+$('orderFilter').onchange=renderOrders;
+function renderOrders(){
+ var f=$('orderFilter').value,list=orders.filter(function(o){return !f||(o.status||'Pending')===f;});
+ if(!list.length){$('ordersList').innerHTML='<p class="mut">No orders yet.</p>';return;}
+ $('ordersList').innerHTML=list.map(function(o){
+  var items=(o.items||[]).map(function(i){return esc(i.name)+' — '+esc(i.variant)+' × '+i.qty;}).join('<br>');
+  var wa='https://wa.me/91'+esc(o.mobile)+'?text='+encodeURIComponent('Hello '+o.name+', update on your Vedara Organics order '+o.id+': '+(o.status||'Pending')+(o.trackingId?'. Tracking ID: '+o.trackingId:''));
+  return '<div class="card"><div class="row"><div><b>'+esc(o.id)+'</b> <span class="badge">'+esc(o.status||'Pending')+'</span><p class="mut">'+items+'<br><b>Total '+money(o.total)+'</b> • '+esc(o.payment)+(o.coupon?' • Coupon '+esc(o.coupon):'')+'<br>'+esc(o.name)+' • '+esc(o.mobile)+'<br>'+esc(o.address)+' — '+esc(o.pincode)+'<br>'+esc(o.date||'')+'</p></div></div>'+
+  '<div class="row"><div><label>Status</label><select id="status-'+o._id+'">'+['Pending','Confirmed','Packed','Shipped','Delivered','Cancelled'].map(function(s){return '<option'+(((o.status||'Pending')===s)?' selected':'')+'>'+s+'</option>';}).join('')+'</select></div>'+
+  '<div><label>Tracking ID</label><input id="track-'+o._id+'" value="'+esc(o.trackingId||'')+'" placeholder="Courier tracking ID"></div></div>'+
+  '<div class="row" style="margin-top:10px"><button onclick="saveOrder(\''+o._id+'\')">Save Update</button><a href="'+wa+'" target="_blank" rel="noopener"><button class="gold" type="button">WhatsApp Customer</button></a></div></div>';
+ }).join('');
+}
+window.saveOrder=function(id){
+ db.collection('orders').doc(id).update({status:$('status-'+id).value,trackingId:$('track-'+id).value.trim(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()})
+ .then(function(){toast('Order updated — customer can see it live ✓');}).catch(function(e){toast(e.message);});
+};
+function renderProducts(){
+ if(!products.length){$('productsList').innerHTML='<p class="mut">No products in panel yet. Click “Import Current Website Products”.</p>';return;}
+ $('productsList').innerHTML='<table><tr><th>Product</th><th>Price</th><th>Stock</th><th>Status</th><th></th></tr>'+products.map(function(p){
+  return '<tr><td><b>'+esc(p.name)+'</b><br><span class="mut">'+esc(p.description||'')+'</span></td><td>'+money(p.price)+(p.mrp?' <s>'+money(p.mrp)+'</s>':'')+'</td><td>'+esc(p.stock)+'</td><td>'+(p.active===false?'Inactive':'Active')+'</td>'+
+  '<td><button class="grey" onclick="editProduct(\''+p._id+'\')">Edit</button> <button class="red" onclick="deleteProduct(\''+p._id+'\')">Remove</button></td></tr>';}).join('')+'</table>';
+}
+window.editProduct=function(id){var p=products.find(function(x){return x._id===id;});if(!p)return;
+ $('prodId').value=id;$('prodName').value=p.name||'';$('prodPrice').value=p.price||'';$('prodMrp').value=p.mrp||'';$('prodStock').value=p.stock!=null?p.stock:100;
+ $('prodDesc').value=p.description||'';$('prodImage').value=p.image||'';$('prodActive').value=String(p.active!==false);window.scrollTo({top:0,behavior:'smooth'});};
+window.deleteProduct=function(id){if(confirm('Remove this product from website?'))db.collection('products').doc(id).delete().then(function(){toast('Product removed from website ✓');});};
+$('clearProductBtn').onclick=function(){$('prodId').value='';['prodName','prodPrice','prodMrp','prodDesc','prodImage'].forEach(function(i){$(i).value='';});$('prodStock').value=100;};
+$('saveProductBtn').onclick=function(){
+ var name=$('prodName').value.trim(),price=Number($('prodPrice').value);
+ if(!name||!price)return toast('Product name and price are required');
+ var data={name:name,price:price,mrp:Number($('prodMrp').value)||0,stock:Number($('prodStock').value)||0,description:$('prodDesc').value.trim(),image:$('prodImage').value.trim(),active:$('prodActive').value==='true',updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+ var id=$('prodId').value||name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ db.collection('products').doc(id).set(data,{merge:true}).then(function(){toast('Product live on website ✓');$('clearProductBtn').click();}).catch(function(e){toast(e.message);});
+};
+$('seedProductsBtn').onclick=function(){
+ var seed=[
+ {id:'pure-ashwagandha-capsules',name:'Pure Ashwagandha Capsules',price:449,mrp:799,stock:100,description:'60 capsules • Stress, sleep & energy support',active:true},
+ {id:'musli-gold-capsules',name:'Musli Gold Capsules',price:649,mrp:1099,stock:100,description:'Pure Safed Musli • 60 capsules • Strength & stamina',active:true},
+ {id:'fit-shape-capsules',name:'FIT Shape Capsules',price:549,mrp:999,stock:100,description:'60 capsules • Herbal weight management support',active:true}];
+ Promise.all(seed.map(function(p){var id=p.id;delete p.id;return db.collection('products').doc(id).set(p,{merge:true});}))
+ .then(function(){toast('Current products imported ✓');}).catch(function(e){toast(e.message);});
+};
+function renderCoupons(){
+ if(!coupons.length){$('couponsList').innerHTML='<p class="mut">No coupons yet.</p>';return;}
+ $('couponsList').innerHTML='<table><tr><th>Code</th><th>Discount</th><th>Min Order</th><th>Status</th><th></th></tr>'+coupons.map(function(c){
+  return '<tr><td><b>'+esc(c.code)+'</b></td><td>'+esc(c.percent)+'%</td><td>'+money(c.minOrder)+'</td><td>'+(c.active===false?'Inactive':'Active')+'</td><td><button class="red" onclick="deleteCoupon(\''+c._id+'\')">Remove</button></td></tr>';}).join('')+'</table>';
+}
+window.deleteCoupon=function(id){db.collection('coupons').doc(id).delete().then(function(){toast('Coupon removed ✓');});};
+$('saveCouponBtn').onclick=function(){
+ var code=$('couponCode').value.trim().toUpperCase(),percent=Number($('couponPercent').value);
+ if(!code||!percent)return toast('Coupon code and discount are required');
+ db.collection('coupons').doc(code).set({code:code,percent:percent,minOrder:Number($('couponMin').value)||0,active:$('couponActive').value==='true'})
+ .then(function(){toast('Coupon live in cart ✓');$('couponCode').value='';$('couponPercent').value='';}).catch(function(e){toast(e.message);});
+};
+function renderCustomers(){
+ var map={};orders.forEach(function(o){if(o.mobile){if(!map[o.mobile])map[o.mobile]={name:o.name,mobile:o.mobile,orders:0,total:0};map[o.mobile].orders++;map[o.mobile].total+=Number(o.total||0);}});
+ var list=Object.values(map);
+ $('customersList').innerHTML=list.length?'<table><tr><th>Customer</th><th>Orders</th><th>Total Value</th><th></th></tr>'+list.map(function(c){
+  return '<tr><td><b>'+esc(c.name)+'</b><br><span class="mut">'+esc(c.mobile)+'</span></td><td>'+c.orders+'</td><td>'+money(c.total)+'</td><td><a href="https://wa.me/91'+esc(c.mobile)+'" target="_blank" rel="noopener"><button class="gold" type="button">WhatsApp</button></a></td></tr>';}).join('')+'</table>':'<p class="mut">No customers yet.</p>';
+}
+function renderQueries(){
+ if(!queries.length){$('queriesList').innerHTML='<p class="mut">No queries yet.</p>';return;}
+ $('queriesList').innerHTML=queries.map(function(q){
+  return '<div class="card"><b>'+esc(q.name||'Customer')+'</b> <span class="badge">'+esc(q.status||'Open')+'</span><p class="mut">'+esc(q.message||'')+'<br>'+esc(q.mobile||'')+' • '+esc(q.email||'')+'</p>'+
+  '<div class="row"><a href="https://wa.me/91'+esc(q.mobile)+'" target="_blank" rel="noopener"><button class="gold" type="button">Reply on WhatsApp</button></a><button class="grey" onclick="closeQuery(\''+q._id+'\')">Mark Closed</button></div></div>';}).join('');
+}
+window.closeQuery=function(id){db.collection('queries').doc(id).update({status:'Closed'}).then(function(){toast('Query closed ✓');});};
+$('saveSettingsBtn').onclick=function(){
+ db.collection('settings').doc('store').set({codCharge:Number($('setCodCharge').value)||79,freeCodAbove:Number($('setFreeCod').value)||999,announcement:$('setAnnouncement').value.trim()})
+ .then(function(){toast('Settings live on website ✓');}).catch(function(e){toast(e.message);});
+};
+</script></body></html>

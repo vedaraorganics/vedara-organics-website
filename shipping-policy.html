@@ -7,8 +7,8 @@
 <meta property="og:url" content="https://vedaraorganics.github.io/vedara-organics-website/shipping-policy.html"><meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#07301f">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
-<link rel="stylesheet" href="assets/site.css?v=20261227english"></head><body class="">
-<div class="topbar">🚚 FREE delivery on prepaid (UPI) &nbsp;•&nbsp; COD FREE on ₹999+ &nbsp;•&nbsp; Prices from ₹449 &nbsp;•&nbsp; WhatsApp: +91 70276 90991</div>
+<link rel="stylesheet" href="assets/site.css?v=20261227admin"></head><body class="">
+<div class="topbar" id="topbar">🚚 FREE delivery on prepaid (UPI) &nbsp;•&nbsp; COD FREE on ₹999+ &nbsp;•&nbsp; Prices from ₹449 &nbsp;•&nbsp; WhatsApp: +91 70276 90991</div>
 <header><div class="wrap nav"><a class="logo" href="index.html" aria-label="Vedara Organics — Home"><span class="logo-mark">🌿</span><span class="logo-name">VED<b>A</b>RA<small>ORGANICS</small></span></a>
 <nav class="menu" id="siteMenu" aria-label="Main menu"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><button class="menu-orders" id="menuOrdersBtn" type="button">📦 My Orders</button></nav>
 <a class="btn nav-order" href="shop.html">🌿 Shop Products</a>
@@ -68,6 +68,10 @@
 <label for="cartPayment">Payment Method</label>
 <select id="cartPayment"><option value="UPI / Prepaid">UPI / Prepaid — FREE delivery</option><option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option></select>
 <div><span>Delivery</span><b id="cartDelivery">FREE</b></div>
+<div id="couponRow" hidden><span id="couponLabel">Coupon</span><b id="cartDiscount">−₹0</b></div>
+<label for="couponCode">Coupon Code</label>
+<div class="coupon-box"><input id="couponCode" placeholder="Enter coupon code" style="text-transform:uppercase"><button class="btn gold" id="applyCouponBtn" type="button">Apply</button></div>
+<p class="profile-note" id="couponStatus" role="status"></p>
 <div class="cart-total"><span>Total</span><b id="cartTotal">₹0</b></div>
 <p id="cartDeliveryNote"></p>
 </div>
@@ -136,4 +140,4 @@
 <p class="profile-privacy">Sign-in and a saved profile are required for checkout. Orders are saved separately for each profile on this device.</p>
 </div></aside>
 <div class="cart-toast" id="cartToast" role="status" aria-live="polite"></div>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="assets/site.js?v=20261227english"></script></body></html>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script src="assets/site.js?v=20261227admin"></script></body></html>

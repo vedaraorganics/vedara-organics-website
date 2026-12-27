@@ -100,6 +100,7 @@ function orderWA(product){
   var FIREBASE_CONFIG={apiKey:'AIzaSyCBBYGV1CUYyd1Rf3IeCeNblhy6CB5I-B4',authDomain:'vedara-organics-388ff.firebaseapp.com',projectId:'vedara-organics-388ff',storageBucket:'vedara-organics-388ff.firebasestorage.app',messagingSenderId:'176303742971',appId:'1:176303742971:web:90ea84d5d18d5d4fcbf55e'};
   var authConfigured=FIREBASE_CONFIG.apiKey.indexOf('__')!==0;
   var currentUser=null,authReady=!authConfigured,confirmationResult=null,emailCreateMode=false;
+  var db=null,storeSettings={codCharge:79,freeCodAbove:999,announcement:''},appliedCoupon=null,cloudOrders=null;
   function userKey(base){return currentUser?base+'_'+currentUser.uid:base;}
   function loadUserData(){
     var savedProfile=read(userKey(PROFILE_KEY),null),savedOrders=read(userKey(ORDERS_KEY),null);
@@ -144,11 +145,13 @@ function orderWA(product){
     if(count)count.textContent=orders.length?('('+orders.length+')'):'';
     if(!list)return;
     if(!orders.length){list.innerHTML='<p class="orders-empty">No orders yet. Your orders will appear here after you place one.</p>';return;}
-    list.innerHTML=orders.map(function(o){
+    var displayOrders=(cloudOrders&&cloudOrders.length)?cloudOrders:orders;
+    if(count)count.textContent=displayOrders.length?('('+displayOrders.length+')'):'';
+    list.innerHTML=displayOrders.map(function(o){
       var items=o.items.map(function(i){return esc(i.name)+' — '+esc(i.variant)+' × '+i.qty;}).join('<br>');
       var track='Hello Vedara Organics! Please share tracking status for my order '+o.id+' (Total '+money(o.total)+').';
       return '<article class="order-card"><div class="order-top"><b>'+esc(o.id)+'</b><span class="order-status">'+esc(o.status)+'</span></div>'+
-      '<p>'+items+'</p><p><b>Total: '+money(o.total)+'</b> • '+esc(o.payment)+'<br>'+esc(o.date)+'</p>'+
+      '<p>'+items+'</p><p><b>Total: '+money(o.total)+'</b> • '+esc(o.payment)+(o.trackingId?'<br>Tracking ID: <b>'+esc(o.trackingId)+'</b>':'')+'<br>'+esc(o.date||'')+'</p>'+
       '<a class="btn gold order-track" href="https://wa.me/917027690991?text='+encodeURIComponent(track)+'" target="_blank" rel="noopener">💬 Track on WhatsApp</a></article>';
     }).join('');
   }
@@ -186,12 +189,15 @@ function orderWA(product){
     }).join('');
     var subtotal=cartSubtotal(),payment=document.getElementById('cartPayment');
     var isCod=payment&&payment.value.indexOf('COD')>-1;
-    var delivery=isCod&&subtotal<999?79:0;
+    var discount=appliedCoupon?Math.round(subtotal*appliedCoupon.percent/100):0;
+    var delivery=isCod&&(subtotal-discount)<storeSettings.freeCodAbove?storeSettings.codCharge:0;
     var setText=function(id,v){var el=document.getElementById(id);if(el)el.textContent=v;};
     setText('cartSubtotal',money(subtotal));
     setText('cartDelivery',delivery?money(delivery):'FREE');
-    setText('cartTotal',money(subtotal+delivery));
-    setText('cartDeliveryNote',isCod?(delivery?'Add '+money(999-subtotal)+' more for FREE COD delivery.':'COD delivery is FREE on this order.'):'Prepaid UPI delivery is FREE.');
+    setText('cartTotal',money(subtotal-discount+delivery));
+    var couponRow=document.getElementById('couponRow');if(couponRow)couponRow.hidden=!appliedCoupon;
+    if(appliedCoupon){setText('couponLabel','Coupon '+appliedCoupon.code+' ('+appliedCoupon.percent+'% OFF)');setText('cartDiscount','−'+money(discount));}
+    setText('cartDeliveryNote',isCod?(delivery?'Add '+money(storeSettings.freeCodAbove-(subtotal-discount))+' more for FREE COD delivery.':'COD delivery is FREE on this order.'):'Prepaid UPI delivery is FREE.');
     updateLoginGate();
     box.querySelectorAll('[data-cart-action]').forEach(function(btn){
       btn.onclick=function(){
@@ -228,8 +234,9 @@ function orderWA(product){
   if(overlay)overlay.onclick=closeDrawers;
   document.querySelectorAll('[data-close-drawer]').forEach(function(b){b.onclick=closeDrawers;});
   addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawers();});
-  document.querySelectorAll('.add-cart,.buy-now').forEach(function(btn){
-    btn.onclick=function(){addToCart({id:btn.dataset.cartId,name:btn.dataset.cartName,variant:btn.dataset.cartVariant,price:Number(btn.dataset.cartPrice),qty:1});};
+  document.addEventListener('click',function(e){
+    var btn=e.target.closest?e.target.closest('.add-cart,.buy-now'):null;
+    if(btn)addToCart({id:btn.dataset.cartId,name:btn.dataset.cartName,variant:btn.dataset.cartVariant,price:Number(btn.dataset.cartPrice),qty:1});
   });
   document.querySelectorAll('.add-selected-pack,.buy-selected-pack').forEach(function(btn){
     btn.onclick=function(){
@@ -296,20 +303,29 @@ function orderWA(product){
     var details=validateDetails('cart');if(!details)return;
     profile=details;write(userKey(PROFILE_KEY),profile);fillProfileFields();
     var subtotal=cartSubtotal(),pay=payment?payment.value:'UPI / Prepaid';
-    var delivery=pay.indexOf('COD')>-1&&subtotal<999?79:0;
+    var discount=appliedCoupon?Math.round(subtotal*appliedCoupon.percent/100):0;
+    var delivery=pay.indexOf('COD')>-1&&(subtotal-discount)<storeSettings.freeCodAbove?storeSettings.codCharge:0;
     var now=new Date(),pad=function(n){return String(n).padStart(2,'0');};
     var orderId='VO-'+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
     var order={id:orderId,date:now.toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),
       items:cart.map(function(i){return {name:i.name,variant:i.variant,qty:i.qty,price:i.price};}),
-      subtotal:subtotal,delivery:delivery,total:subtotal+delivery,payment:pay,
-      status:'Order Placed — Confirmation Pending',name:details.name,mobile:details.mobile,pincode:details.pincode};
+      subtotal:subtotal,discount:discount,coupon:appliedCoupon?appliedCoupon.code:'',delivery:delivery,total:subtotal-discount+delivery,payment:pay,
+      status:'Pending',name:details.name,mobile:details.mobile,address:details.address,pincode:details.pincode,
+      uid:currentUser?currentUser.uid:'',email:currentUser?(currentUser.email||''):''};
     orders.unshift(order);orders=orders.slice(0,20);saveOrders();
+    if(db&&currentUser){
+      var cloudOrder=Object.assign({},order,{createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+      db.collection('orders').doc(orderId).set(cloudOrder).catch(function(){});
+      db.collection('customers').doc(currentUser.uid).set({name:details.name,mobile:details.mobile,address:details.address,pincode:details.pincode,email:order.email,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(function(){});
+    }
     var lines=['Hello Vedara Organics! I would like to order:','Order ID: '+orderId,''];
     cart.forEach(function(i,index){lines.push((index+1)+'. '+i.name+' — '+i.variant+' × '+i.qty+' = '+money(i.price*i.qty));});
-    lines.push('','Subtotal: '+money(subtotal),'Delivery: '+(delivery?money(delivery):'FREE'),'Total: '+money(subtotal+delivery),
+    lines.push('','Subtotal: '+money(subtotal));
+    if(discount)lines.push('Coupon '+appliedCoupon.code+': -'+money(discount));
+    lines.push('Delivery: '+(delivery?money(delivery):'FREE'),'Total: '+money(subtotal-discount+delivery),
       'Payment: '+pay,'','Name: '+details.name,'Mobile: '+details.mobile,'Address: '+details.address,'Pincode: '+details.pincode,'','Please confirm my order and delivery time.');
     window.open('https://wa.me/917027690991?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
-    cart=[];saveCart();renderCart();renderOrders();
+    cart=[];appliedCoupon=null;saveCart();renderCart();renderOrders();
     showToast('Order placed ✓ Cart cleared');
   };
   window.vedaraSaveProfile=function(details){profile=details;write(userKey(PROFILE_KEY),profile);fillProfileFields();};
@@ -396,13 +412,76 @@ function orderWA(product){
   var signOutBtn=document.getElementById('signOutBtn'),switchBtn=document.getElementById('switchProfileBtn');
   if(signOutBtn)signOutBtn.onclick=function(){doSignOut(false);};
   if(switchBtn)switchBtn.onclick=function(){doSignOut(true);};
+  var applyCouponBtn=document.getElementById('applyCouponBtn');
+  if(applyCouponBtn)applyCouponBtn.onclick=function(){
+    var code=document.getElementById('couponCode').value.trim().toUpperCase(),status=document.getElementById('couponStatus');
+    if(!code)return;
+    if(!db){status.textContent='Coupons are loading, please try again.';return;}
+    status.textContent='Checking coupon…';
+    db.collection('coupons').doc(code).get().then(function(doc){
+      if(!doc.exists||doc.data().active===false){appliedCoupon=null;status.textContent='Invalid coupon code.';renderCart();return;}
+      var c=doc.data();
+      if(cartSubtotal()<(c.minOrder||0)){appliedCoupon=null;status.textContent='This coupon needs a minimum order of '+money(c.minOrder)+'.';renderCart();return;}
+      appliedCoupon={code:c.code||code,percent:Number(c.percent)||0};
+      status.textContent='Coupon applied: '+appliedCoupon.percent+'% OFF ✓';renderCart();
+    }).catch(function(){status.textContent='Could not check coupon. Please try again.';});
+  };
+  var queryForm=document.getElementById('queryForm');
+  if(queryForm)queryForm.onsubmit=function(e){
+    e.preventDefault();
+    var name=document.getElementById('queryName').value.trim(),mobile=cleanMobile(document.getElementById('queryMobile').value),message=document.getElementById('queryMessage').value.trim(),status=document.getElementById('queryStatus');
+    if(name.length<3||!/^[6-9]\d{9}$/.test(mobile)||message.length<5){status.textContent='Please enter your name, valid mobile number and question.';return;}
+    if(!db){status.textContent='Please message us on WhatsApp.';return;}
+    db.collection('queries').add({name:name,mobile:mobile,message:message,status:'Open',createdAt:firebase.firestore.FieldValue.serverTimestamp()})
+    .then(function(){status.textContent='Query sent ✓ We will reply soon.';queryForm.reset();})
+    .catch(function(){status.textContent='Could not send. Please message us on WhatsApp.';});
+  };
+  function startCloudSync(){
+    if(!window.firebase.firestore)return;
+    db=firebase.firestore();
+    db.collection('settings').doc('store').onSnapshot(function(doc){
+      if(doc.exists){var d=doc.data();storeSettings.codCharge=d.codCharge!=null?Number(d.codCharge):79;storeSettings.freeCodAbove=d.freeCodAbove!=null?Number(d.freeCodAbove):999;
+        if(d.announcement){var bar=document.getElementById('topbar');if(bar)bar.textContent=d.announcement;}}
+      renderCart();
+    },function(){});
+    db.collection('products').onSnapshot(function(snap){
+      var live=[],known={'pure-ashwagandha-capsules':1,'musli-gold-capsules':1,'fit-shape-capsules':1};
+      snap.docs.forEach(function(doc){
+        var prod=doc.data();prod._id=doc.id;
+        document.querySelectorAll('[data-cart-id^="'+doc.id+'-"]').forEach(function(btn){
+          if(prod.active===false||Number(prod.stock)<=0){btn.disabled=true;btn.textContent='Out of Stock';}
+          else if(btn.dataset.cartId===doc.id+'-1-pack'){btn.dataset.cartPrice=prod.price;btn.dataset.cartName=prod.name;}
+        });
+        if(!known[doc.id]&&prod.active!==false&&Number(prod.stock)>0)live.push(prod);
+      });
+      var section=document.getElementById('liveProductsSection'),grid=document.getElementById('liveProducts');
+      if(section&&grid){
+        section.hidden=!live.length;
+        grid.innerHTML=live.map(function(prod){
+          return '<article class="combo-card live-product">'+(prod.image?'<img src="'+esc(prod.image)+'" alt="'+esc(prod.name)+'">':'')+
+          '<h3>'+esc(prod.name)+'</h3><p>'+esc(prod.description||'')+'</p><p class="price-line"><b>'+money(prod.price)+'</b>'+(prod.mrp?' <s>'+money(prod.mrp)+'</s>':'')+'</p>'+
+          '<div class="card-actions"><button class="btn gold add-cart" type="button" data-cart-id="'+esc(prod._id)+'-1-pack" data-cart-name="'+esc(prod.name)+'" data-cart-variant="1 Pack" data-cart-price="'+Number(prod.price)+'">🛒 Add to Cart</button>'+
+          '<button class="btn buy-now" type="button" data-cart-id="'+esc(prod._id)+'-1-pack" data-cart-name="'+esc(prod.name)+'" data-cart-variant="1 Pack" data-cart-price="'+Number(prod.price)+'">⚡ Buy Now</button></div></article>';
+        }).join('');
+      }
+    },function(){});
+  }
+  function syncMyOrders(){
+    if(!db||!currentUser){cloudOrders=null;return;}
+    db.collection('orders').where('uid','==',currentUser.uid).onSnapshot(function(snap){
+      cloudOrders=snap.docs.map(function(doc){return doc.data();})
+        .sort(function(a,b){return String(b.id).localeCompare(String(a.id));});
+      renderOrders();
+    },function(){});
+  }
   if(authConfigured&&window.firebase){
     firebase.initializeApp(FIREBASE_CONFIG);
+    startCloudSync();
     firebase.auth().getRedirectResult().catch(function(err){authStatus('Sign-in failed: '+err.message);});
     firebase.auth().onAuthStateChanged(function(user){
       var wasSignedIn=!!currentUser;currentUser=user;authReady=true;
-      if(user){afterSignIn();}
-      else{profile={};orders=[];fillProfileFields();renderCart();renderOrders();renderAuth();}
+      if(user){afterSignIn();syncMyOrders();}
+      else{cloudOrders=null;profile={};orders=[];fillProfileFields();renderCart();renderOrders();renderAuth();}
     });
   }else{
     renderAuth();
