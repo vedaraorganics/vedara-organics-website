@@ -73,9 +73,166 @@ function orderWA(product){
   if(!/^[6-9]\d{9}$/.test(mobile))return fail('mobile','Please enter a valid 10-digit mobile number.');
   if(address.length<10)return fail('address','Please enter your complete delivery address.');
   if(!/^\d{6}$/.test(pincode))return fail('pincode','Please enter a valid 6-digit pincode.');
+  if(window.vedaraSaveProfile)window.vedaraSaveProfile({name:name,mobile:mobile,address:address,pincode:pincode});
   var lines=['Hello Vedara Organics! I would like to order:','Product: '+product,
     'Pack: '+g('qty'),'Payment: '+(document.getElementById('payment')?g('payment'):'UPI / COD'),
     'Name: '+name,'Mobile: '+mobile,'Address: '+address,'Pincode: '+pincode,
     'Please confirm my order and delivery time. (Free delivery on prepaid UPI; COD ₹79 below ₹999, free on ₹999+.)'];
   window.open('https://wa.me/917027690991?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
 }
+
+/* Cart + customer profile (saved only in this browser) */
+(function(){
+  var CART_KEY='vedara_cart_v1',PROFILE_KEY='vedara_profile_v1';
+  function read(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback;}catch(e){return fallback;}}
+  function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch(e){}}
+  function remove(key){try{localStorage.removeItem(key);}catch(e){}}
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function money(n){return '₹'+Number(n||0).toLocaleString('en-IN');}
+  function cleanMobile(v){return String(v||'').replace(/[\s-]/g,'').replace(/^\+91/,'').replace(/^91(?=\d{10}$)/,'');}
+  var cart=read(CART_KEY,[]);
+  if(!Array.isArray(cart))cart=[];
+  cart=cart.filter(function(i){return i&&i.id&&i.name&&Number(i.price)>0&&Number(i.qty)>0;}).map(function(i){
+    return {id:String(i.id),name:String(i.name),variant:String(i.variant||''),price:Math.round(Number(i.price)),qty:Math.min(20,Math.max(1,Math.round(Number(i.qty))))};
+  });
+  var profile=read(PROFILE_KEY,{})||{};
+  var overlay=document.getElementById('drawerOverlay');
+  var cartDrawer=document.getElementById('cartDrawer');
+  var profileDrawer=document.getElementById('profileDrawer');
+  var toast=document.getElementById('cartToast'),toastTimer=null;
+  function saveCart(){write(CART_KEY,cart);}
+  function cartQty(){return cart.reduce(function(a,i){return a+i.qty;},0);}
+  function cartSubtotal(){return cart.reduce(function(a,i){return a+i.price*i.qty;},0);}
+  function showToast(msg){
+    if(!toast)return;toast.textContent=msg;toast.classList.add('show');
+    clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show');},2400);
+  }
+  function setField(id,value){var el=document.getElementById(id);if(el&&value)el.value=value;}
+  function fillProfileFields(){
+    setField('profileName',profile.name);setField('profileMobile',profile.mobile);
+    setField('profileAddress',profile.address);setField('profilePincode',profile.pincode);
+    setField('cartName',profile.name);setField('cartMobile',profile.mobile);
+    setField('cartAddress',profile.address);setField('cartPincode',profile.pincode);
+    setField('name',profile.name);setField('mobile',profile.mobile);
+    setField('address',profile.address);setField('pincode',profile.pincode);
+    var title=document.getElementById('profileDisplayName');
+    var meta=document.getElementById('profileDisplayMeta');
+    var avatar=document.getElementById('profileAvatar');
+    if(title)title.textContent=profile.name||'Guest Customer';
+    if(meta)meta.textContent=profile.mobile?('+91 '+profile.mobile+(profile.pincode?' • Pincode '+profile.pincode:'')):'Save your details for faster checkout.';
+    if(avatar)avatar.textContent=profile.name?profile.name.trim().charAt(0).toUpperCase():'👤';
+  }
+  function renderCart(){
+    var count=cartQty(),badge=document.getElementById('cartCount');
+    if(badge){badge.textContent=count;badge.hidden=count===0;}
+    var pc=document.getElementById('profileCartCount');
+    if(pc)pc.textContent=count?('('+count+')'):'';
+    var box=document.getElementById('cartItems'),empty=document.getElementById('cartEmpty'),form=document.getElementById('cartCheckout');
+    if(!box||!empty||!form)return;
+    empty.hidden=cart.length>0;form.hidden=cart.length===0;
+    box.innerHTML=cart.map(function(i){
+      return '<article class="cart-item"><div><h3>'+esc(i.name)+'</h3><p>'+esc(i.variant)+'</p>'+
+      '<div class="qty-row"><button class="qty-btn" type="button" data-cart-action="minus" data-cart-id="'+esc(i.id)+'" aria-label="Decrease quantity">−</button><b>'+i.qty+'</b>'+
+      '<button class="qty-btn" type="button" data-cart-action="plus" data-cart-id="'+esc(i.id)+'" aria-label="Increase quantity">+</button></div></div>'+
+      '<div><div class="cart-item-price">'+money(i.price*i.qty)+'</div><p>'+money(i.price)+' each</p>'+
+      '<button class="remove-item" type="button" data-cart-action="remove" data-cart-id="'+esc(i.id)+'">Remove</button></div></article>';
+    }).join('');
+    var subtotal=cartSubtotal(),payment=document.getElementById('cartPayment');
+    var isCod=payment&&payment.value.indexOf('COD')>-1;
+    var delivery=isCod&&subtotal<999?79:0;
+    var setText=function(id,v){var el=document.getElementById(id);if(el)el.textContent=v;};
+    setText('cartSubtotal',money(subtotal));
+    setText('cartDelivery',delivery?money(delivery):'FREE');
+    setText('cartTotal',money(subtotal+delivery));
+    setText('cartDeliveryNote',isCod?(delivery?'Add '+money(999-subtotal)+' more for FREE COD delivery.':'COD delivery is FREE on this order.'):'Prepaid UPI delivery is FREE.');
+    box.querySelectorAll('[data-cart-action]').forEach(function(btn){
+      btn.onclick=function(){
+        var item=cart.find(function(x){return x.id===btn.dataset.cartId;});
+        if(!item)return;
+        if(btn.dataset.cartAction==='plus')item.qty=Math.min(20,item.qty+1);
+        if(btn.dataset.cartAction==='minus')item.qty-=1;
+        if(btn.dataset.cartAction==='remove'||item.qty<1)cart=cart.filter(function(x){return x.id!==item.id;});
+        saveCart();renderCart();
+      };
+    });
+  }
+  function openDrawer(drawer){
+    if(!drawer)return;
+    [cartDrawer,profileDrawer].forEach(function(d){
+      if(d){d.classList.toggle('open',d===drawer);d.setAttribute('aria-hidden',d===drawer?'false':'true');}
+    });
+    if(overlay)overlay.hidden=false;
+    document.body.classList.add('drawer-open');setMenu(false);
+    var close=drawer.querySelector('.drawer-close');if(close)close.focus();
+  }
+  function closeDrawers(){
+    [cartDrawer,profileDrawer].forEach(function(d){if(d){d.classList.remove('open');d.setAttribute('aria-hidden','true');}});
+    if(overlay)overlay.hidden=true;document.body.classList.remove('drawer-open');
+  }
+  function addToCart(item){
+    var existing=cart.find(function(x){return x.id===item.id;});
+    if(existing)existing.qty=Math.min(20,existing.qty+1);else cart.push(item);
+    saveCart();renderCart();showToast(item.name+' added to cart ✓');openDrawer(cartDrawer);
+  }
+  var cartBtn=document.getElementById('cartBtn'),profileBtn=document.getElementById('profileBtn');
+  if(cartBtn)cartBtn.onclick=function(){fillProfileFields();renderCart();openDrawer(cartDrawer);};
+  if(profileBtn)profileBtn.onclick=function(){fillProfileFields();renderCart();openDrawer(profileDrawer);};
+  if(overlay)overlay.onclick=closeDrawers;
+  document.querySelectorAll('[data-close-drawer]').forEach(function(b){b.onclick=closeDrawers;});
+  addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawers();});
+  document.querySelectorAll('.add-cart').forEach(function(btn){
+    btn.onclick=function(){addToCart({id:btn.dataset.cartId,name:btn.dataset.cartName,variant:btn.dataset.cartVariant,price:Number(btn.dataset.cartPrice),qty:1});};
+  });
+  document.querySelectorAll('.add-selected-pack').forEach(function(btn){
+    btn.onclick=function(){
+      var selected=document.querySelector('.pack-opt.sel')||document.querySelector('.pack-opt');
+      if(!selected)return;
+      addToCart({id:btn.dataset.productSlug+'-'+selected.dataset.packCount+'-pack',name:btn.dataset.productName,variant:selected.dataset.packLabel,price:Number(selected.dataset.packPrice),qty:1});
+    };
+  });
+  var payment=document.getElementById('cartPayment');
+  if(payment)payment.onchange=renderCart;
+  var clearCart=document.getElementById('clearCart');
+  if(clearCart)clearCart.onclick=function(){cart=[];saveCart();renderCart();showToast('Cart cleared');};
+  var profileCartBtn=document.getElementById('profileCartBtn');
+  if(profileCartBtn)profileCartBtn.onclick=function(){fillProfileFields();renderCart();openDrawer(cartDrawer);};
+  function validateDetails(prefix){
+    var get=function(id){var el=document.getElementById(id);return el?el.value.trim():'';};
+    var details={name:get(prefix+'Name'),mobile:cleanMobile(get(prefix+'Mobile')),address:get(prefix+'Address'),pincode:get(prefix+'Pincode')};
+    var fail=function(id,msg){var el=document.getElementById(id);alert(msg);if(el)el.focus();return null;};
+    if(details.name.length<3)return fail(prefix+'Name','Please enter your full name.');
+    if(!/^[6-9]\d{9}$/.test(details.mobile))return fail(prefix+'Mobile','Please enter a valid 10-digit mobile number.');
+    if(details.address.length<10)return fail(prefix+'Address','Please enter your complete delivery address.');
+    if(!/^\d{6}$/.test(details.pincode))return fail(prefix+'Pincode','Please enter a valid 6-digit pincode.');
+    return details;
+  }
+  var profileForm=document.getElementById('profileForm');
+  if(profileForm)profileForm.onsubmit=function(e){
+    e.preventDefault();var details=validateDetails('profile');if(!details)return;
+    profile=details;write(PROFILE_KEY,profile);fillProfileFields();
+    var saved=document.getElementById('profileSaved');if(saved)saved.textContent='Profile saved on this device ✓';
+    showToast('Profile saved ✓');
+  };
+  var clearProfile=document.getElementById('clearProfile');
+  if(clearProfile)clearProfile.onclick=function(){
+    profile={};remove(PROFILE_KEY);
+    ['profileName','profileMobile','profileAddress','profilePincode'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+    fillProfileFields();var saved=document.getElementById('profileSaved');if(saved)saved.textContent='Saved profile deleted.';
+    showToast('Profile deleted');
+  };
+  var checkout=document.getElementById('cartCheckout');
+  if(checkout)checkout.onsubmit=function(e){
+    e.preventDefault();if(!cart.length)return;
+    var details=validateDetails('cart');if(!details)return;
+    profile=details;write(PROFILE_KEY,profile);fillProfileFields();
+    var subtotal=cartSubtotal(),pay=payment?payment.value:'UPI / Prepaid';
+    var delivery=pay.indexOf('COD')>-1&&subtotal<999?79:0;
+    var lines=['Hello Vedara Organics! I would like to order:',''];
+    cart.forEach(function(i,index){lines.push((index+1)+'. '+i.name+' — '+i.variant+' × '+i.qty+' = '+money(i.price*i.qty));});
+    lines.push('','Subtotal: '+money(subtotal),'Delivery: '+(delivery?money(delivery):'FREE'),'Total: '+money(subtotal+delivery),
+      'Payment: '+pay,'','Name: '+details.name,'Mobile: '+details.mobile,'Address: '+details.address,'Pincode: '+details.pincode,'','Please confirm my order and delivery time.');
+    window.open('https://wa.me/917027690991?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+  };
+  window.vedaraSaveProfile=function(details){profile=details;write(PROFILE_KEY,profile);fillProfileFields();};
+  fillProfileFields();renderCart();
+})();

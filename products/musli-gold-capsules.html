@@ -7,11 +7,15 @@
 <meta property="og:url" content="https://vedaraorganics.github.io/vedara-organics-website/products/musli-gold-capsules.html"><meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#07301f">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
-<link rel="stylesheet" href="../assets/site.css?v=20261226h"></head><body class="has-sticky">
+<link rel="stylesheet" href="../assets/site.css?v=20261227cp"></head><body class="has-sticky">
 <div class="topbar">🚚 FREE delivery on prepaid (UPI) &nbsp;•&nbsp; COD FREE on ₹999+ &nbsp;•&nbsp; Prices from ₹449 &nbsp;•&nbsp; WhatsApp: +91 70276 90991</div>
 <header><div class="wrap nav"><a class="logo" href="../index.html" aria-label="Vedara Organics — Home"><span class="logo-mark">🌿</span><span class="logo-name">VED<b>A</b>RA<small>ORGANICS</small></span></a>
 <nav class="menu" id="siteMenu" aria-label="Main menu"><a href="../index.html">Home</a><a href="../shop.html">Shop</a><a href="../about.html">About</a><a href="../blog.html">Blog</a><a href="../faq.html">FAQ</a><a href="../contact.html">Contact</a></nav>
-<a class="btn" href="https://wa.me/917027690991?text=Hello%20Vedara%20Organics%21%20I%20would%20like%20product%20information." target="_blank" rel="noopener">💬 Order on WhatsApp</a>
+<a class="btn nav-order" href="https://wa.me/917027690991?text=Hello%20Vedara%20Organics%21%20I%20would%20like%20product%20information." target="_blank" rel="noopener">💬 Order on WhatsApp</a>
+<div class="header-actions">
+<button class="icon-btn" id="profileBtn" type="button" aria-label="Open your profile" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.4-3.6 4-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg><span>Profile</span></button>
+<button class="icon-btn cart-btn" id="cartBtn" type="button" aria-label="Open cart" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L20.5 8H6"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg><span>Cart</span><b class="cart-count" id="cartCount" hidden>0</b></button>
+</div>
 <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteMenu">☰</button></div></header><div class="page-hero"><div class="wrap">
 <p class="crumbs"><a href="../index.html">Home</a> / <a href="../shop.html">Shop</a> / Musli Gold — Pure Safed Musli</p>
 <h1 style="margin-top:7px">💪 Musli Gold — Pure Safed Musli</h1><p>Traditional Ayurvedic Safed Musli that supports strength, stamina and overall vitality.</p></div></div>
@@ -34,7 +38,9 @@
 <p style="font-size:14.5px;margin-top:6px"><b>How to use:</b> Take 1–2 capsules daily with water after meals, or as directed by a healthcare professional.</p>
 <div class="order-box"><h3>🛒 Order on WhatsApp</h3>
 <p style="font-size:13.5px;color:var(--mut)">Choose your pack and payment — delivery is <b>FREE on prepaid (UPI)</b>; COD is ₹79 below ₹999 and <b>FREE on ₹999+</b>.</p>
-<div class="pack-row"><button type="button" aria-pressed="true" class="pack-opt sel" data-qty="1 Pack (60 capsules) — ₹649"><b>1 Pack • ₹649</b><span>60 capsules</span></button><button type="button" aria-pressed="false" class="pack-opt" data-qty="2 Packs (120 capsules) — ₹1,199"><b>2 Packs • ₹1,199</b><span>Save ₹99 • COD free</span></button><button type="button" aria-pressed="false" class="pack-opt" data-qty="3 Packs (180 capsules) — ₹1,699"><b>3 Packs • ₹1,699</b><span>Save ₹248 • COD free</span></button></div>
+<div class="pack-row"><button type="button" aria-pressed="true" class="pack-opt sel" data-pack-count="1" data-pack-price="649" data-pack-label="1 Pack (60 capsules)" data-qty="1 Pack (60 capsules) — ₹649"><b>1 Pack • ₹649</b><span>60 capsules</span></button><button type="button" aria-pressed="false" class="pack-opt" data-pack-count="2" data-pack-price="1199" data-pack-label="2 Packs (120 capsules)" data-qty="2 Packs (120 capsules) — ₹1,199"><b>2 Packs • ₹1,199</b><span>Save ₹99 • COD free</span></button><button type="button" aria-pressed="false" class="pack-opt" data-pack-count="3" data-pack-price="1699" data-pack-label="3 Packs (180 capsules)" data-qty="3 Packs (180 capsules) — ₹1,699"><b>3 Packs • ₹1,699</b><span>Save ₹248 • COD free</span></button></div>
+<button class="btn gold drawer-main-btn add-selected-pack" type="button" data-product-slug="musli-gold-capsules" data-product-name="Musli Gold — Pure Safed Musli">🛒 Add Selected Pack to Cart</button>
+<p class="order-divider"><span>or order directly</span></p>
 <form id="orderForm" onsubmit="event.preventDefault();orderWA('Musli Gold — Pure Safed Musli')">
 <input type="hidden" id="qty" value="1 Pack (60 capsules) — ₹649">
 <label for="payment">Payment Method</label><select id="payment"><option>UPI / Prepaid — FREE delivery</option><option>Cash on Delivery (COD)</option></select>
@@ -68,12 +74,12 @@
 <div class="pad"><span class="tag">Vedara Organics</span><h3>Pure Ashwagandha Capsules</h3><p>A high-quality herbal extract that supports stress management, daily energy and mental calmness.</p>
 <ul class="mini"><li>Helps reduce stress and fatigue</li><li>Supports energy and stamina</li><li>Promotes mental calmness and focus</li></ul>
 <p class="price-line"><b>₹449</b> <s>₹799</s> <span class="off">44% OFF</span></p><p class="per-day">60-day supply • ₹7.5/day • 🚚 Free delivery on prepaid (UPI)</p>
-<a class="btn" href="../products/pure-ashwagandha-capsules.html">View &amp; Order →</a></div></article><article class="card rv d1"><div class="ph"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="png-fit-bottle.png" alt="FIT Shape Capsules by Vedara Organics" loading="lazy">
+<div class="card-actions"><button class="btn gold add-cart" type="button" data-cart-id="pure-ashwagandha-capsules-1-pack" data-cart-name="Pure Ashwagandha Capsules" data-cart-variant="1 Pack (60 capsules)" data-cart-price="449">🛒 Add to Cart</button><a class="btn" href="../products/pure-ashwagandha-capsules.html">View &amp; Order →</a></div></div></article><article class="card rv d1"><div class="ph"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-img="png-fit-bottle.png" alt="FIT Shape Capsules by Vedara Organics" loading="lazy">
 <span class="chip">⚖️ Weight Management</span><span class="pack">60 Capsules</span></div>
 <div class="pad"><span class="tag">Vedara Organics</span><h3>FIT Shape Capsules</h3><p>A herbal formulation that supports healthy weight management and metabolism, with diet and exercise.</p>
 <ul class="mini"><li>Supports healthy weight management</li><li>Helps boost metabolism</li><li>Supports fat utilization</li></ul>
 <p class="price-line"><b>₹549</b> <s>₹999</s> <span class="off">45% OFF</span></p><p class="per-day">30-day supply • ₹18.3/day • 🚚 Free delivery on prepaid (UPI)</p>
-<a class="btn" href="../products/fit-shape-capsules.html">View &amp; Order →</a></div></article></div>
+<div class="card-actions"><button class="btn gold add-cart" type="button" data-cart-id="fit-shape-capsules-1-pack" data-cart-name="FIT Shape Capsules" data-cart-variant="1 Pack (60 capsules)" data-cart-price="549">🛒 Add to Cart</button><a class="btn" href="../products/fit-shape-capsules.html">View &amp; Order →</a></div></div></article></div>
 </div></section>
 <div class="sticky-cta"><a class="btn" href="https://wa.me/917027690991?text=Hello%20Vedara%20Organics%21%20I%20want%20to%20order%20Musli%20Gold%20%E2%80%94%20Pure%20Safed%20Musli%20%281%20Pack%2C%2060%20capsules%29%20for%20%E2%82%B9649.%20Please%20confirm%20my%20order." target="_blank" rel="noopener">💬 Order Musli Gold — ₹649 on WhatsApp</a></div><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Musli Gold \u2014 Pure Safed Musli (60 Capsules)", "brand": {"@type": "Brand", "name": "Vedara Organics"}, "description": "Traditional Ayurvedic Safed Musli that supports strength, stamina and overall vitality.", "offers": {"@type": "Offer", "priceCurrency": "INR", "price": 649, "availability": "https://schema.org/InStock", "url": "https://vedaraorganics.github.io/vedara-organics-website/products/musli-gold-capsules.html"}}</script><footer><div class="wrap foot">
 <div class="foot-brand"><a class="foot-logo" href="../index.html" aria-label="Vedara Organics — Home"><span class="logo-mark">🌿</span><span class="logo-name">VED<b>A</b>RA<small>ORGANICS</small></span></a>
@@ -101,4 +107,49 @@
 <div class="foot-bottom"><span>© 2026 Vedara Organics. All rights reserved.</span><span class="foot-policies"><a href="../terms-and-conditions.html">Terms</a><a href="../shipping-policy.html">Shipping</a><a href="../refund-policy.html">Refund</a><a href="../privacy-policy.html">Privacy</a></span></div>
 </footer>
 <a class="wa-float" href="https://wa.me/917027690991?text=Hello%20Vedara%20Organics%21%20I%20have%20a%20question." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
-<script src="../assets/images.js?v=20261226h"></script><script src="../assets/site.js?v=20261226h"></script></body></html>
+<div class="drawer-overlay" id="drawerOverlay" hidden></div>
+<aside class="side-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+<div class="drawer-head"><div><span class="kicker">Vedara Organics</span><h2 id="cartTitle">Your Cart</h2></div><button class="drawer-close" type="button" data-close-drawer aria-label="Close cart">×</button></div>
+<div class="drawer-body">
+<div id="cartItems"></div>
+<div id="cartEmpty" class="drawer-empty"><div>🛒</div><h3>Your cart is empty</h3><p>Add Ashwagandha, Musli Gold, FIT Shape or a combo pack.</p><a class="btn" href="../shop.html">Shop Products →</a></div>
+<form id="cartCheckout" hidden>
+<div class="cart-summary">
+<div><span>Subtotal</span><b id="cartSubtotal">₹0</b></div>
+<label for="cartPayment">Payment Method</label>
+<select id="cartPayment"><option value="UPI / Prepaid">UPI / Prepaid — FREE delivery</option><option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option></select>
+<div><span>Delivery</span><b id="cartDelivery">FREE</b></div>
+<div class="cart-total"><span>Total</span><b id="cartTotal">₹0</b></div>
+<p id="cartDeliveryNote"></p>
+</div>
+<h3 class="drawer-subtitle">Delivery Details</h3>
+<label for="cartName">Your Name</label><input id="cartName" autocomplete="name" placeholder="Full name">
+<label for="cartMobile">Mobile Number</label><input id="cartMobile" type="tel" autocomplete="tel" placeholder="10-digit mobile number">
+<label for="cartAddress">Delivery Address</label><textarea id="cartAddress" autocomplete="street-address" rows="2" placeholder="House no., street, city, state"></textarea>
+<label for="cartPincode">Pincode</label><input id="cartPincode" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="6-digit pincode">
+<button class="btn drawer-main-btn" type="submit">💬 Checkout on WhatsApp</button>
+<button class="text-btn" id="clearCart" type="button">Clear cart</button>
+</form>
+</div></aside>
+<aside class="side-drawer" id="profileDrawer" role="dialog" aria-modal="true" aria-labelledby="profileTitle" aria-hidden="true">
+<div class="drawer-head"><div><span class="kicker">Vedara Organics</span><h2 id="profileTitle">Your Profile</h2></div><button class="drawer-close" type="button" data-close-drawer aria-label="Close profile">×</button></div>
+<div class="drawer-body">
+<div class="profile-card"><div class="profile-avatar" id="profileAvatar">👤</div><div><h3 id="profileDisplayName">Guest Customer</h3><p id="profileDisplayMeta">Save your details for faster checkout.</p></div></div>
+<form id="profileForm">
+<label for="profileName">Your Name</label><input id="profileName" autocomplete="name" placeholder="Full name">
+<label for="profileMobile">Mobile Number</label><input id="profileMobile" type="tel" autocomplete="tel" placeholder="10-digit mobile number">
+<label for="profileAddress">Delivery Address</label><textarea id="profileAddress" autocomplete="street-address" rows="3" placeholder="House no., street, city, state"></textarea>
+<label for="profilePincode">Pincode</label><input id="profilePincode" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="6-digit pincode">
+<button class="btn drawer-main-btn" type="submit">Save Profile</button>
+<p class="profile-note" id="profileSaved" role="status"></p>
+</form>
+<div class="profile-links">
+<button type="button" id="profileCartBtn">🛒 View My Cart <span id="profileCartCount"></span></button>
+<a href="../shop.html">🌿 Shop Products</a>
+<a href="https://wa.me/917027690991?text=Hello%20Vedara%20Organics%21%20I%20need%20help%20with%20my%20order." target="_blank" rel="noopener">💬 WhatsApp Support</a>
+<button type="button" id="clearProfile">Delete Saved Profile</button>
+</div>
+<p class="profile-privacy">Your profile and cart are saved only in this browser on this device. No password is needed.</p>
+</div></aside>
+<div class="cart-toast" id="cartToast" role="status" aria-live="polite"></div>
+<script src="../assets/images.js?v=20261227cp"></script><script src="../assets/site.js?v=20261227cp"></script></body></html>
