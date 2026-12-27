@@ -7,7 +7,7 @@
 <meta property="og:url" content="https://vedaraorganics.github.io/vedara-organics-website/policies.html"><meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#07301f">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
-<link rel="stylesheet" href="assets/site.css?v=20261227orders"></head><body class="">
+<link rel="stylesheet" href="assets/site.css?v=20261227auth"></head><body class="">
 <div class="topbar">🚚 FREE delivery on prepaid (UPI) &nbsp;•&nbsp; COD FREE on ₹999+ &nbsp;•&nbsp; Prices from ₹449 &nbsp;•&nbsp; WhatsApp: +91 70276 90991</div>
 <header><div class="wrap nav"><a class="logo" href="index.html" aria-label="Vedara Organics — Home"><span class="logo-mark">🌿</span><span class="logo-name">VED<b>A</b>RA<small>ORGANICS</small></span></a>
 <nav class="menu" id="siteMenu" aria-label="Main menu"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><button class="menu-orders" id="menuOrdersBtn" type="button">📦 My Orders</button></nav>
@@ -76,7 +76,39 @@
 <aside class="side-drawer" id="profileDrawer" role="dialog" aria-modal="true" aria-labelledby="profileTitle" aria-hidden="true">
 <div class="drawer-head"><div><span class="kicker">Vedara Organics</span><h2 id="profileTitle">Login / Profile</h2></div><button class="drawer-close" type="button" data-close-drawer aria-label="Close profile">×</button></div>
 <div class="drawer-body">
-<div class="profile-card"><div class="profile-avatar" id="profileAvatar">👤</div><div><h3 id="profileDisplayName">Guest Customer</h3><p id="profileDisplayMeta">Checkout ke liye profile save karna zaroori hai.</p></div></div>
+<div class="profile-card"><div class="profile-avatar" id="profileAvatar">👤</div><div><h3 id="profileDisplayName">Guest Customer</h3><p id="profileDisplayMeta">Checkout ke liye sign in + profile save karna zaroori hai.</p></div></div>
+<div id="authSignedOut">
+<h3 class="drawer-subtitle">Sign In</h3>
+<p class="auth-note">Order complete karne ke liye sign in karo. Apna option choose karo:</p>
+<div class="auth-options">
+<button class="auth-option" id="googleSignInBtn" type="button"><b>G</b> Google se Sign In</button>
+<button class="auth-option" id="mobileSignInBtn" type="button">📱 Mobile Number se Sign In</button>
+<button class="auth-option" id="emailSignInBtn" type="button">✉️ Email Address se Sign In</button>
+</div>
+<form id="emailAuthForm" hidden>
+<label for="authEmail">Email Address</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+<label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Minimum 6 characters">
+<button class="btn drawer-main-btn" id="emailAuthSubmit" type="submit">Sign In</button>
+<button class="text-btn" id="emailAuthToggle" type="button">New customer? Create account</button>
+</form>
+<form id="phoneAuthForm" hidden>
+<label for="authPhone">Mobile Number</label><input id="authPhone" type="tel" autocomplete="tel" placeholder="10-digit mobile number">
+<button class="btn drawer-main-btn" id="sendOtpBtn" type="submit">Send OTP</button>
+<div id="otpBox" hidden>
+<label for="authOtp">OTP Code</label><input id="authOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit OTP">
+<button class="btn gold drawer-main-btn" id="verifyOtpBtn" type="button">Verify OTP &amp; Sign In</button>
+</div>
+<div id="recaptchaBox"></div>
+</form>
+<p class="profile-note" id="authStatus" role="status"></p>
+</div>
+<div id="authSignedIn" hidden>
+<p class="auth-note" id="authUserMeta"></p>
+<div class="auth-account-actions">
+<button class="btn gold" id="switchProfileBtn" type="button">🔄 Switch Profile</button>
+<button class="btn" id="signOutBtn" type="button">Sign Out</button>
+</div>
+</div>
 <form id="profileForm">
 <label for="profileName">Your Name</label><input id="profileName" autocomplete="name" placeholder="Full name">
 <label for="profileMobile">Mobile Number</label><input id="profileMobile" type="tel" autocomplete="tel" placeholder="10-digit mobile number">
@@ -93,7 +125,7 @@
 <a href="https://wa.me/917027690991?text=Hello%20Vedara%20Organics%21%20I%20need%20help%20with%20my%20order." target="_blank" rel="noopener">💬 WhatsApp Support</a>
 <button type="button" id="clearProfile">Delete Saved Profile</button>
 </div>
-<p class="profile-privacy">Checkout/order ke liye saved profile zaroori hai. Profile aur cart sirf is browser/device mein save hote hain; abhi password wala account nahi hai.</p>
+<p class="profile-privacy">Checkout/order ke liye sign in aur saved profile dono zaroori hain. Har profile ke orders alag save hote hain is device par.</p>
 </div></aside>
 <div class="cart-toast" id="cartToast" role="status" aria-live="polite"></div>
-<script src="assets/site.js?v=20261227orders"></script></body></html>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="assets/site.js?v=20261227auth"></script></body></html>

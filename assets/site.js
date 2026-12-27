@@ -97,6 +97,17 @@ function orderWA(product){
   });
   var profile=read(PROFILE_KEY,{})||{};
   var orders=read(ORDERS_KEY,[]);if(!Array.isArray(orders))orders=[];
+  var FIREBASE_CONFIG={apiKey:'AIzaSyCBBYGV1CUYyd1Rf3IeCeNblhy6CB5I-B4',authDomain:'vedara-organics-388ff.firebaseapp.com',projectId:'vedara-organics-388ff',storageBucket:'vedara-organics-388ff.firebasestorage.app',messagingSenderId:'176303742971',appId:'1:176303742971:web:90ea84d5d18d5d4fcbf55e'};
+  var authConfigured=FIREBASE_CONFIG.apiKey.indexOf('__')!==0;
+  var currentUser=null,authReady=!authConfigured,confirmationResult=null,emailCreateMode=false;
+  function userKey(base){return currentUser?base+'_'+currentUser.uid:base;}
+  function loadUserData(){
+    var savedProfile=read(userKey(PROFILE_KEY),null),savedOrders=read(userKey(ORDERS_KEY),null);
+    if(currentUser&&!savedProfile&&profile&&profile.name){savedProfile=profile;write(userKey(PROFILE_KEY),savedProfile);}
+    if(currentUser&&!savedOrders&&orders.length){savedOrders=orders;write(userKey(ORDERS_KEY),savedOrders);}
+    profile=savedProfile||{};orders=Array.isArray(savedOrders)?savedOrders:[];
+    fillProfileFields();renderCart();renderOrders();
+  }
   var overlay=document.getElementById('drawerOverlay');
   var cartDrawer=document.getElementById('cartDrawer');
   var profileDrawer=document.getElementById('profileDrawer');
@@ -123,7 +134,7 @@ function orderWA(product){
     if(meta)meta.textContent=profile.mobile?('+91 '+profile.mobile+(profile.pincode?' • Pincode '+profile.pincode:'')):'Save your details for faster checkout.';
     if(avatar)avatar.textContent=profile.name?profile.name.trim().charAt(0).toUpperCase():'👤';
   }
-  function saveOrders(){write(ORDERS_KEY,orders);}
+  function saveOrders(){write(userKey(ORDERS_KEY),orders);}
   function renderOrders(){
     var list=document.getElementById('ordersList'),count=document.getElementById('profileOrdersCount');
     if(count)count.textContent=orders.length?('('+orders.length+')'):'';
@@ -143,10 +154,15 @@ function orderWA(product){
   function profileComplete(){
     return !!(profile&&profile.name&&profile.name.trim().length>=3&&/^[6-9]\d{9}$/.test(cleanMobile(profile.mobile||''))&&profile.address&&profile.address.trim().length>=10&&/^\d{6}$/.test(profile.pincode||''));
   }
+  function signedIn(){return !authConfigured||!!currentUser;}
   function updateLoginGate(){
-    var complete=profileComplete(),gate=document.getElementById('loginGate'),btn=document.getElementById('checkoutBtn');
-    if(gate)gate.hidden=complete;
-    if(btn){btn.textContent=complete?'💬 Checkout on WhatsApp':'🔐 Login / Profile Complete Karo';btn.classList.toggle('checkout-locked',!complete);}
+    var complete=signedIn()&&profileComplete(),gate=document.getElementById('loginGate'),btn=document.getElementById('checkoutBtn');
+    if(gate){gate.hidden=complete;
+      var gb=gate.querySelector('b'),gp=gate.querySelector('p'),gbtn=document.getElementById('completeProfileBtn');
+      if(gb)gb.textContent=!signedIn()?'🔐 Sign In required':'🔐 Profile required';
+      if(gp)gp.textContent=!signedIn()?'Checkout aur order complete karne ke liye pehle sign in karo.':'Checkout ke liye apni profile details save karo.';
+      if(gbtn)gbtn.textContent=!signedIn()?'Sign In Karo →':'Complete Profile →';}
+    if(btn){btn.textContent=complete?'💬 Checkout on WhatsApp':(!signedIn()?'🔐 Sign In Karo':'🔐 Profile Complete Karo');btn.classList.toggle('checkout-locked',!complete);}
     return complete;
   }
   function renderCart(){
@@ -224,7 +240,7 @@ function orderWA(product){
           if(!/^[6-9]\d{9}$/.test(details.mobile))return fail('mobile','Please enter a valid 10-digit mobile number.');
           if(details.address.length<10)return fail('address','Please enter your complete delivery address.');
           if(!/^\d{6}$/.test(details.pincode))return fail('pincode','Please enter a valid 6-digit pincode.');
-          profile=details;write(PROFILE_KEY,profile);fillProfileFields();
+          profile=details;write(userKey(PROFILE_KEY),profile);fillProfileFields();
           var pay=document.getElementById('payment'),cartPay=document.getElementById('cartPayment');
           if(pay&&cartPay)cartPay.value=pay.value.indexOf('COD')>-1?'Cash on Delivery (COD)':'UPI / Prepaid';
         }
@@ -257,14 +273,14 @@ function orderWA(product){
   var profileForm=document.getElementById('profileForm');
   if(profileForm)profileForm.onsubmit=function(e){
     e.preventDefault();var details=validateDetails('profile');if(!details)return;
-    profile=details;write(PROFILE_KEY,profile);fillProfileFields();
+    profile=details;write(userKey(PROFILE_KEY),profile);fillProfileFields();
     var saved=document.getElementById('profileSaved');if(saved)saved.textContent='Profile saved on this device ✓';
     showToast('Profile saved ✓');renderCart();
     if(pendingCheckout){pendingCheckout=false;openDrawer(cartDrawer);}
   };
   var clearProfile=document.getElementById('clearProfile');
   if(clearProfile)clearProfile.onclick=function(){
-    profile={};remove(PROFILE_KEY);
+    profile={};remove(userKey(PROFILE_KEY));
     ['profileName','profileMobile','profileAddress','profilePincode','cartName','cartMobile','cartAddress','cartPincode','name','mobile','address','pincode'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
     fillProfileFields();renderCart();var saved=document.getElementById('profileSaved');if(saved)saved.textContent='Saved profile deleted. Checkout ke liye dobara profile save karo.';
     showToast('Profile deleted');
@@ -272,9 +288,9 @@ function orderWA(product){
   var checkout=document.getElementById('cartCheckout');
   if(checkout)checkout.onsubmit=function(e){
     e.preventDefault();if(!cart.length)return;
-    if(!profileComplete()){pendingCheckout=true;showToast('Pehle Login / Profile complete karo');fillProfileFields();openDrawer(profileDrawer);return;}
+    if(!signedIn()||!profileComplete()){pendingCheckout=true;showToast(!signedIn()?'Pehle Sign In karo':'Pehle Profile complete karo');fillProfileFields();openDrawer(profileDrawer);return;}
     var details=validateDetails('cart');if(!details)return;
-    profile=details;write(PROFILE_KEY,profile);fillProfileFields();
+    profile=details;write(userKey(PROFILE_KEY),profile);fillProfileFields();
     var subtotal=cartSubtotal(),pay=payment?payment.value:'UPI / Prepaid';
     var delivery=pay.indexOf('COD')>-1&&subtotal<999?79:0;
     var now=new Date(),pad=function(n){return String(n).padStart(2,'0');};
@@ -292,6 +308,100 @@ function orderWA(product){
     cart=[];saveCart();renderCart();renderOrders();
     showToast('Order placed ✓ Cart clear ho gayi');
   };
-  window.vedaraSaveProfile=function(details){profile=details;write(PROFILE_KEY,profile);fillProfileFields();};
-  fillProfileFields();renderCart();renderOrders();
+  window.vedaraSaveProfile=function(details){profile=details;write(userKey(PROFILE_KEY),profile);fillProfileFields();};
+  function authStatus(msg){var el=document.getElementById('authStatus');if(el)el.textContent=msg||'';}
+  function renderAuth(){
+    var out=document.getElementById('authSignedOut'),inn=document.getElementById('authSignedIn');
+    var form=document.getElementById('profileForm'),myOrders=document.getElementById('myOrders');
+    var showAccount=!authConfigured||!!currentUser;
+    if(out)out.hidden=showAccount;
+    if(inn)inn.hidden=!currentUser;
+    if(form)form.hidden=!showAccount;
+    if(myOrders)myOrders.hidden=!showAccount;
+    var meta=document.getElementById('authUserMeta');
+    if(meta&&currentUser)meta.textContent='Signed in as '+(currentUser.displayName||currentUser.email||currentUser.phoneNumber||'Vedara Customer');
+    var title=document.getElementById('profileDisplayName'),sub=document.getElementById('profileDisplayMeta'),avatar=document.getElementById('profileAvatar');
+    if(currentUser){
+      if(title)title.textContent=profile.name||currentUser.displayName||'Vedara Customer';
+      if(sub)sub.textContent=currentUser.email||currentUser.phoneNumber||'Signed in';
+      if(avatar)avatar.textContent=(profile.name||currentUser.displayName||'V').trim().charAt(0).toUpperCase();
+    }
+    updateLoginGate();
+  }
+  function afterSignIn(){
+    loadUserData();renderAuth();authStatus('');
+    showToast('Sign in ho gaya ✓');
+    if(pendingCheckout&&profileComplete()){pendingCheckout=false;openDrawer(cartDrawer);}
+  }
+  var googleBtn=document.getElementById('googleSignInBtn');
+  if(googleBtn)googleBtn.onclick=function(){
+    if(!authConfigured)return authStatus('Google sign-in setup abhi pending hai.');
+    authStatus('Google sign-in khul raha hai…');
+    firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(err){
+      if(err.code==='auth/popup-blocked'||err.code==='auth/operation-not-supported-in-this-environment'){
+        firebase.auth().signInWithRedirect(new firebase.auth.GoogleAuthProvider());
+      }else authStatus('Google sign-in nahi hua: '+err.message);
+    });
+  };
+  var emailBtn=document.getElementById('emailSignInBtn'),phoneBtn=document.getElementById('mobileSignInBtn');
+  if(emailBtn)emailBtn.onclick=function(){document.getElementById('emailAuthForm').hidden=false;document.getElementById('phoneAuthForm').hidden=true;document.getElementById('authEmail').focus();};
+  if(phoneBtn)phoneBtn.onclick=function(){document.getElementById('phoneAuthForm').hidden=false;document.getElementById('emailAuthForm').hidden=true;document.getElementById('authPhone').focus();};
+  var emailToggle=document.getElementById('emailAuthToggle');
+  if(emailToggle)emailToggle.onclick=function(){
+    emailCreateMode=!emailCreateMode;
+    document.getElementById('emailAuthSubmit').textContent=emailCreateMode?'Create Account':'Sign In';
+    emailToggle.textContent=emailCreateMode?'Already account hai? Sign in karo':'New customer? Create account';
+  };
+  var emailForm=document.getElementById('emailAuthForm');
+  if(emailForm)emailForm.onsubmit=function(e){
+    e.preventDefault();
+    if(!authConfigured)return authStatus('Email sign-in setup abhi pending hai.');
+    var email=document.getElementById('authEmail').value.trim(),pass=document.getElementById('authPassword').value;
+    if(!email||pass.length<6)return authStatus('Sahi email aur kam se kam 6 character ka password daalo.');
+    authStatus(emailCreateMode?'Account ban raha hai…':'Sign in ho raha hai…');
+    var action=emailCreateMode?firebase.auth().createUserWithEmailAndPassword(email,pass):firebase.auth().signInWithEmailAndPassword(email,pass);
+    action.catch(function(err){authStatus('Sign in nahi hua: '+err.message);});
+  };
+  var phoneForm=document.getElementById('phoneAuthForm');
+  if(phoneForm)phoneForm.onsubmit=function(e){
+    e.preventDefault();
+    if(!authConfigured)return authStatus('Mobile OTP sign-in setup abhi pending hai.');
+    var mobile=cleanMobile(document.getElementById('authPhone').value);
+    if(!/^[6-9]\d{9}$/.test(mobile))return authStatus('Sahi 10-digit mobile number daalo.');
+    authStatus('OTP bheja ja raha hai…');
+    if(!window.vedaraRecaptcha)window.vedaraRecaptcha=new firebase.auth.RecaptchaVerifier('recaptchaBox',{size:'invisible'});
+    firebase.auth().signInWithPhoneNumber('+91'+mobile,window.vedaraRecaptcha).then(function(result){
+      confirmationResult=result;document.getElementById('otpBox').hidden=false;
+      authStatus('OTP bhej diya hai. Code daalkar verify karo.');document.getElementById('authOtp').focus();
+    }).catch(function(err){authStatus('OTP nahi gaya: '+err.message);});
+  };
+  var verifyOtp=document.getElementById('verifyOtpBtn');
+  if(verifyOtp)verifyOtp.onclick=function(){
+    var code=document.getElementById('authOtp').value.trim();
+    if(!confirmationResult)return authStatus('Pehle OTP bhejo.');
+    if(code.length!==6)return authStatus('6-digit OTP daalo.');
+    confirmationResult.confirm(code).catch(function(){authStatus('OTP galat hai, dobara check karo.');});
+  };
+  function doSignOut(switching){
+    if(!authConfigured)return;
+    firebase.auth().signOut().then(function(){
+      showToast(switching?'Profile switch karo':'Sign out ho gaya');
+      openDrawer(profileDrawer);
+    });
+  }
+  var signOutBtn=document.getElementById('signOutBtn'),switchBtn=document.getElementById('switchProfileBtn');
+  if(signOutBtn)signOutBtn.onclick=function(){doSignOut(false);};
+  if(switchBtn)switchBtn.onclick=function(){doSignOut(true);};
+  if(authConfigured&&window.firebase){
+    firebase.initializeApp(FIREBASE_CONFIG);
+    firebase.auth().getRedirectResult().catch(function(err){authStatus('Sign in nahi hua: '+err.message);});
+    firebase.auth().onAuthStateChanged(function(user){
+      var wasSignedIn=!!currentUser;currentUser=user;authReady=true;
+      if(user){afterSignIn();}
+      else{profile={};orders=[];fillProfileFields();renderCart();renderOrders();renderAuth();}
+    });
+  }else{
+    renderAuth();
+  }
+  fillProfileFields();renderCart();renderOrders();renderAuth();
 })();
