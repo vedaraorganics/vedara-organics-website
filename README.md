@@ -8,7 +8,7 @@ Home, Shop, 3 Product pages (FIT Shape / Musli Gold / Pure Ashwagandha),
 About, Blog + 3 blog posts, FAQ, Contact, Policies. Sitemap + robots ready.
 
 ## Order system (Phase 1)
-Product page form → WhatsApp order message (+91 70276 90991).
+Header cart + customer profile icons on every page. Cart supports products, packs and combos, quantity changes, UPI/COD delivery calculation and WhatsApp checkout (+91 70276 90991). Profile details and cart are saved only in the customer browser for faster checkout; product-page direct WhatsApp ordering remains available.
 Prices fixed (Sagar, 26 Dec 2026): Ashwagandha ₹449 (MRP ₹799), Musli Gold ₹649 (MRP ₹1,099),
 FIT Shape ₹549 (MRP ₹999). Packs: Ashwa 2=₹799/3=₹1,099, Musli 2=₹1,199/3=₹1,699, FIT 2=₹999/3=₹1,399.
 Combos: FIT+Ashwa ₹899, Ashwa+Musli ₹999, Complete Routine ₹1,499.
