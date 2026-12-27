@@ -7,7 +7,7 @@
 <meta property="og:url" content="https://vedaraorganics.github.io/vedara-organics-website/refund-policy.html"><meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#07301f">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
-<link rel="stylesheet" href="assets/site.css?v=20261227btn"></head><body class="">
+<link rel="stylesheet" href="assets/site.css?v=20261227login"></head><body class="">
 <div class="topbar">🚚 FREE delivery on prepaid (UPI) &nbsp;•&nbsp; COD FREE on ₹999+ &nbsp;•&nbsp; Prices from ₹449 &nbsp;•&nbsp; WhatsApp: +91 70276 90991</div>
 <header><div class="wrap nav"><a class="logo" href="index.html" aria-label="Vedara Organics — Home"><span class="logo-mark">🌿</span><span class="logo-name">VED<b>A</b>RA<small>ORGANICS</small></span></a>
 <nav class="menu" id="siteMenu" aria-label="Main menu"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
@@ -74,25 +74,26 @@
 <div class="cart-total"><span>Total</span><b id="cartTotal">₹0</b></div>
 <p id="cartDeliveryNote"></p>
 </div>
+<div class="login-gate" id="loginGate"><b>🔐 Login / Profile required</b><p>Checkout aur order complete karne ke liye pehle apni profile save karo.</p><button class="btn gold" id="completeProfileBtn" type="button">Login / Complete Profile →</button></div>
 <h3 class="drawer-subtitle">Delivery Details</h3>
 <label for="cartName">Your Name</label><input id="cartName" autocomplete="name" placeholder="Full name">
 <label for="cartMobile">Mobile Number</label><input id="cartMobile" type="tel" autocomplete="tel" placeholder="10-digit mobile number">
 <label for="cartAddress">Delivery Address</label><textarea id="cartAddress" autocomplete="street-address" rows="2" placeholder="House no., street, city, state"></textarea>
 <label for="cartPincode">Pincode</label><input id="cartPincode" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="6-digit pincode">
-<button class="btn drawer-main-btn" type="submit">💬 Checkout on WhatsApp</button>
+<button class="btn drawer-main-btn" id="checkoutBtn" type="submit">💬 Checkout on WhatsApp</button>
 <button class="text-btn" id="clearCart" type="button">Clear cart</button>
 </form>
 </div></aside>
 <aside class="side-drawer" id="profileDrawer" role="dialog" aria-modal="true" aria-labelledby="profileTitle" aria-hidden="true">
-<div class="drawer-head"><div><span class="kicker">Vedara Organics</span><h2 id="profileTitle">Your Profile</h2></div><button class="drawer-close" type="button" data-close-drawer aria-label="Close profile">×</button></div>
+<div class="drawer-head"><div><span class="kicker">Vedara Organics</span><h2 id="profileTitle">Login / Profile</h2></div><button class="drawer-close" type="button" data-close-drawer aria-label="Close profile">×</button></div>
 <div class="drawer-body">
-<div class="profile-card"><div class="profile-avatar" id="profileAvatar">👤</div><div><h3 id="profileDisplayName">Guest Customer</h3><p id="profileDisplayMeta">Save your details for faster checkout.</p></div></div>
+<div class="profile-card"><div class="profile-avatar" id="profileAvatar">👤</div><div><h3 id="profileDisplayName">Guest Customer</h3><p id="profileDisplayMeta">Checkout ke liye profile save karna zaroori hai.</p></div></div>
 <form id="profileForm">
 <label for="profileName">Your Name</label><input id="profileName" autocomplete="name" placeholder="Full name">
 <label for="profileMobile">Mobile Number</label><input id="profileMobile" type="tel" autocomplete="tel" placeholder="10-digit mobile number">
 <label for="profileAddress">Delivery Address</label><textarea id="profileAddress" autocomplete="street-address" rows="3" placeholder="House no., street, city, state"></textarea>
 <label for="profilePincode">Pincode</label><input id="profilePincode" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="6-digit pincode">
-<button class="btn drawer-main-btn" type="submit">Save Profile</button>
+<button class="btn drawer-main-btn" type="submit">Save Profile &amp; Continue</button>
 <p class="profile-note" id="profileSaved" role="status"></p>
 </form>
 <div class="profile-links">
@@ -101,7 +102,7 @@
 <a href="https://wa.me/917027690991?text=Hello%20Vedara%20Organics%21%20I%20need%20help%20with%20my%20order." target="_blank" rel="noopener">💬 WhatsApp Support</a>
 <button type="button" id="clearProfile">Delete Saved Profile</button>
 </div>
-<p class="profile-privacy">Your profile and cart are saved only in this browser on this device. No password is needed.</p>
+<p class="profile-privacy">Checkout/order ke liye saved profile zaroori hai. Profile aur cart sirf is browser/device mein save hote hain; abhi password wala account nahi hai.</p>
 </div></aside>
 <div class="cart-toast" id="cartToast" role="status" aria-live="polite"></div>
-<script src="assets/site.js?v=20261227btn"></script></body></html>
+<script src="assets/site.js?v=20261227login"></script></body></html>

@@ -546,3 +546,9 @@ body.drawer-open{overflow:hidden}
  .card-actions .btn{font-size:12.5px;padding:10px 5px}
  .product-buy-actions .btn{font-size:13.5px;padding:12px 5px}
 }
+
+/* Login/profile gate before checkout 2026-12-27 */
+.login-gate{margin:16px 0 4px;padding:14px;border:1.5px solid #e7c65a;border-radius:16px;background:#fff8df;color:#234233}
+.login-gate b{font-size:15px}.login-gate p{font-size:13px;color:#5b6b60;margin:5px 0 11px}
+.login-gate .btn{width:100%;justify-content:center;padding:11px 10px}
+.checkout-locked{background:#8aa293!important;box-shadow:none!important}

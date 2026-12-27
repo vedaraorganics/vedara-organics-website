@@ -7,7 +7,7 @@
 <meta property="og:url" content="https://vedaraorganics.github.io/vedara-organics-website/terms-and-conditions.html"><meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#07301f">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
-<link rel="stylesheet" href="assets/site.css?v=20261227btn"></head><body class="">
+<link rel="stylesheet" href="assets/site.css?v=20261227login"></head><body class="">
 <div class="topbar">🚚 FREE delivery on prepaid (UPI) &nbsp;•&nbsp; COD FREE on ₹999+ &nbsp;•&nbsp; Prices from ₹449 &nbsp;•&nbsp; WhatsApp: +91 70276 90991</div>
 <header><div class="wrap nav"><a class="logo" href="index.html" aria-label="Vedara Organics — Home"><span class="logo-mark">🌿</span><span class="logo-name">VED<b>A</b>RA<small>ORGANICS</small></span></a>
 <nav class="menu" id="siteMenu" aria-label="Main menu"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
@@ -21,7 +21,7 @@
 <h2>2. Products</h2><p>We sell herbal supplement capsules: Pure Ashwagandha Capsules (60 capsules), Musli Gold — Pure Safed Musli (60 capsules) and FIT Shape Capsules (60 capsules). These products are herbal/dietary supplements. They are <b>not medicines</b> and are not intended to diagnose, treat, cure or prevent any disease. Product descriptions on this website support general wellness only; we make no guaranteed-result claims and results may vary from person to person.</p>
 <h2>3. Who Can Order</h2><p>You must be at least 18 years old and able to enter a legally binding contract under Indian law to place an order. By ordering, you confirm that the name, mobile number, delivery address and pincode you provide are correct and complete.</p>
 <h2>4. Prices</h2><p>Current prices: Pure Ashwagandha ₹449 (MRP ₹799), Musli Gold ₹649 (MRP ₹1,099), FIT Shape ₹549 (MRP ₹999). Combo packs: FIT + Calm Combo ₹899, Calm + Strength Combo ₹999, Complete Vedara Routine ₹1,499. Multi-pack prices are shown on each product page. Prices are in Indian Rupees (INR) and may change without prior notice; the price confirmed at the time of your order will apply to that order. If a product is listed at an incorrect price due to a technical or human error, we may cancel that order and refund any amount paid in full.</p>
-<h2>5. Ordering &amp; Order Confirmation</h2><p>Orders are placed through the website cart checkout, which sends the order to us on WhatsApp for confirmation (and, when available, through online checkout). An order is confirmed only after we verify the product, quantity, price, delivery address and payment method with you on WhatsApp or by phone. We reserve the right to refuse or cancel any order, including for non-serviceable pincodes, incorrect details, suspected fraud, or product unavailability. If we cancel a prepaid order, the full amount paid will be refunded as per our Refund &amp; Cancellation Policy.</p>
+<h2>5. Ordering &amp; Order Confirmation</h2><p>Orders are placed through the website cart checkout only after the customer completes and saves their Login/Profile details; checkout then sends the order to us on WhatsApp for confirmation (and, when available, through online checkout). Bina saved profile ke checkout/order complete nahi hoga. An order is confirmed only after we verify the product, quantity, price, delivery address and payment method with you on WhatsApp or by phone. We reserve the right to refuse or cancel any order, including for non-serviceable pincodes, incorrect details, suspected fraud, or product unavailability. If we cancel a prepaid order, the full amount paid will be refunded as per our Refund &amp; Cancellation Policy.</p>
 <h2>6. Payment</h2><p>We accept prepaid payment by UPI and other online payment methods offered at checkout (such as cards and net banking through our payment gateway, when enabled), and Cash on Delivery (COD) where available. Online payments are processed by secure third-party payment gateways; we do not store your card, UPI PIN or bank login details on this website. For COD orders, the full order amount (including any delivery charge) must be paid at the time of delivery.</p>
 <h2>7. Delivery Charges</h2><p>Delivery is <b>FREE on all prepaid (UPI/online) orders</b>. On Cash on Delivery, a delivery charge of <b>₹79</b> applies to orders below ₹999, and delivery is <b>FREE on COD orders of ₹999 or more</b>. Full details are in our <a href="shipping-policy.html">Shipping Policy</a>.</p>
 <h2>8. Product Use &amp; Safety</h2><p>Use products only as directed on the label / product page and do not exceed the recommended dose. If you are pregnant, breastfeeding, under 18, or taking regular medication or treatment for any health condition, consult your doctor before use. Stop use and seek medical advice if you notice any discomfort. Keep products out of reach of children and store in a cool, dry place away from direct sunlight. Check the best-before date (24 months from packaging) before use.</p>
@@ -73,25 +73,26 @@
 <div class="cart-total"><span>Total</span><b id="cartTotal">₹0</b></div>
 <p id="cartDeliveryNote"></p>
 </div>
+<div class="login-gate" id="loginGate"><b>🔐 Login / Profile required</b><p>Checkout aur order complete karne ke liye pehle apni profile save karo.</p><button class="btn gold" id="completeProfileBtn" type="button">Login / Complete Profile →</button></div>
 <h3 class="drawer-subtitle">Delivery Details</h3>
 <label for="cartName">Your Name</label><input id="cartName" autocomplete="name" placeholder="Full name">
 <label for="cartMobile">Mobile Number</label><input id="cartMobile" type="tel" autocomplete="tel" placeholder="10-digit mobile number">
 <label for="cartAddress">Delivery Address</label><textarea id="cartAddress" autocomplete="street-address" rows="2" placeholder="House no., street, city, state"></textarea>
 <label for="cartPincode">Pincode</label><input id="cartPincode" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="6-digit pincode">
-<button class="btn drawer-main-btn" type="submit">💬 Checkout on WhatsApp</button>
+<button class="btn drawer-main-btn" id="checkoutBtn" type="submit">💬 Checkout on WhatsApp</button>
 <button class="text-btn" id="clearCart" type="button">Clear cart</button>
 </form>
 </div></aside>
 <aside class="side-drawer" id="profileDrawer" role="dialog" aria-modal="true" aria-labelledby="profileTitle" aria-hidden="true">
-<div class="drawer-head"><div><span class="kicker">Vedara Organics</span><h2 id="profileTitle">Your Profile</h2></div><button class="drawer-close" type="button" data-close-drawer aria-label="Close profile">×</button></div>
+<div class="drawer-head"><div><span class="kicker">Vedara Organics</span><h2 id="profileTitle">Login / Profile</h2></div><button class="drawer-close" type="button" data-close-drawer aria-label="Close profile">×</button></div>
 <div class="drawer-body">
-<div class="profile-card"><div class="profile-avatar" id="profileAvatar">👤</div><div><h3 id="profileDisplayName">Guest Customer</h3><p id="profileDisplayMeta">Save your details for faster checkout.</p></div></div>
+<div class="profile-card"><div class="profile-avatar" id="profileAvatar">👤</div><div><h3 id="profileDisplayName">Guest Customer</h3><p id="profileDisplayMeta">Checkout ke liye profile save karna zaroori hai.</p></div></div>
 <form id="profileForm">
 <label for="profileName">Your Name</label><input id="profileName" autocomplete="name" placeholder="Full name">
 <label for="profileMobile">Mobile Number</label><input id="profileMobile" type="tel" autocomplete="tel" placeholder="10-digit mobile number">
 <label for="profileAddress">Delivery Address</label><textarea id="profileAddress" autocomplete="street-address" rows="3" placeholder="House no., street, city, state"></textarea>
 <label for="profilePincode">Pincode</label><input id="profilePincode" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="6-digit pincode">
-<button class="btn drawer-main-btn" type="submit">Save Profile</button>
+<button class="btn drawer-main-btn" type="submit">Save Profile &amp; Continue</button>
 <p class="profile-note" id="profileSaved" role="status"></p>
 </form>
 <div class="profile-links">
@@ -100,7 +101,7 @@
 <a href="https://wa.me/917027690991?text=Hello%20Vedara%20Organics%21%20I%20need%20help%20with%20my%20order." target="_blank" rel="noopener">💬 WhatsApp Support</a>
 <button type="button" id="clearProfile">Delete Saved Profile</button>
 </div>
-<p class="profile-privacy">Your profile and cart are saved only in this browser on this device. No password is needed.</p>
+<p class="profile-privacy">Checkout/order ke liye saved profile zaroori hai. Profile aur cart sirf is browser/device mein save hote hain; abhi password wala account nahi hai.</p>
 </div></aside>
 <div class="cart-toast" id="cartToast" role="status" aria-live="polite"></div>
-<script src="assets/site.js?v=20261227btn"></script></body></html>
+<script src="assets/site.js?v=20261227login"></script></body></html>

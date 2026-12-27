@@ -122,6 +122,16 @@ function orderWA(product){
     if(meta)meta.textContent=profile.mobile?('+91 '+profile.mobile+(profile.pincode?' • Pincode '+profile.pincode:'')):'Save your details for faster checkout.';
     if(avatar)avatar.textContent=profile.name?profile.name.trim().charAt(0).toUpperCase():'👤';
   }
+  var pendingCheckout=false;
+  function profileComplete(){
+    return !!(profile&&profile.name&&profile.name.trim().length>=3&&/^[6-9]\d{9}$/.test(cleanMobile(profile.mobile||''))&&profile.address&&profile.address.trim().length>=10&&/^\d{6}$/.test(profile.pincode||''));
+  }
+  function updateLoginGate(){
+    var complete=profileComplete(),gate=document.getElementById('loginGate'),btn=document.getElementById('checkoutBtn');
+    if(gate)gate.hidden=complete;
+    if(btn){btn.textContent=complete?'💬 Checkout on WhatsApp':'🔐 Login / Profile Complete Karo';btn.classList.toggle('checkout-locked',!complete);}
+    return complete;
+  }
   function renderCart(){
     var count=cartQty(),badge=document.getElementById('cartCount');
     if(badge){badge.textContent=count;badge.hidden=count===0;}
@@ -145,6 +155,7 @@ function orderWA(product){
     setText('cartDelivery',delivery?money(delivery):'FREE');
     setText('cartTotal',money(subtotal+delivery));
     setText('cartDeliveryNote',isCod?(delivery?'Add '+money(999-subtotal)+' more for FREE COD delivery.':'COD delivery is FREE on this order.'):'Prepaid UPI delivery is FREE.');
+    updateLoginGate();
     box.querySelectorAll('[data-cart-action]').forEach(function(btn){
       btn.onclick=function(){
         var item=cart.find(function(x){return x.id===btn.dataset.cartId;});
@@ -208,6 +219,8 @@ function orderWA(product){
   if(payment)payment.onchange=renderCart;
   var clearCart=document.getElementById('clearCart');
   if(clearCart)clearCart.onclick=function(){cart=[];saveCart();renderCart();showToast('Cart cleared');};
+  var completeProfileBtn=document.getElementById('completeProfileBtn');
+  if(completeProfileBtn)completeProfileBtn.onclick=function(){pendingCheckout=true;fillProfileFields();openDrawer(profileDrawer);};
   var profileCartBtn=document.getElementById('profileCartBtn');
   if(profileCartBtn)profileCartBtn.onclick=function(){fillProfileFields();renderCart();openDrawer(cartDrawer);};
   function validateDetails(prefix){
@@ -225,18 +238,20 @@ function orderWA(product){
     e.preventDefault();var details=validateDetails('profile');if(!details)return;
     profile=details;write(PROFILE_KEY,profile);fillProfileFields();
     var saved=document.getElementById('profileSaved');if(saved)saved.textContent='Profile saved on this device ✓';
-    showToast('Profile saved ✓');
+    showToast('Profile saved ✓');renderCart();
+    if(pendingCheckout){pendingCheckout=false;openDrawer(cartDrawer);}
   };
   var clearProfile=document.getElementById('clearProfile');
   if(clearProfile)clearProfile.onclick=function(){
     profile={};remove(PROFILE_KEY);
-    ['profileName','profileMobile','profileAddress','profilePincode'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
-    fillProfileFields();var saved=document.getElementById('profileSaved');if(saved)saved.textContent='Saved profile deleted.';
+    ['profileName','profileMobile','profileAddress','profilePincode','cartName','cartMobile','cartAddress','cartPincode','name','mobile','address','pincode'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+    fillProfileFields();renderCart();var saved=document.getElementById('profileSaved');if(saved)saved.textContent='Saved profile deleted. Checkout ke liye dobara profile save karo.';
     showToast('Profile deleted');
   };
   var checkout=document.getElementById('cartCheckout');
   if(checkout)checkout.onsubmit=function(e){
     e.preventDefault();if(!cart.length)return;
+    if(!profileComplete()){pendingCheckout=true;showToast('Pehle Login / Profile complete karo');fillProfileFields();openDrawer(profileDrawer);return;}
     var details=validateDetails('cart');if(!details)return;
     profile=details;write(PROFILE_KEY,profile);fillProfileFields();
     var subtotal=cartSubtotal(),pay=payment?payment.value:'UPI / Prepaid';
