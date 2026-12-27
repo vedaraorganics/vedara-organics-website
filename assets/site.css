@@ -529,3 +529,20 @@ body.drawer-open{overflow:hidden}
  .drawer-body input,.drawer-body textarea,.drawer-body select{font-size:16px}
  .cart-toast{bottom:82px}
 }
+
+/* Parallel Add to Cart + Buy Now buttons 2026-12-27 (Sagar: sirf do button, side-by-side) */
+.card-actions{grid-template-columns:1fr 1fr;gap:8px}
+.card-actions .btn{padding:11px 8px;font-size:13px;white-space:nowrap;justify-content:center}
+.showcase-actions{max-width:430px;margin-top:6px}
+.blog-actions{max-width:430px;margin-top:12px}
+.spot-actions{margin-top:11px}
+.spot-actions .btn{padding:9px 6px;font-size:12.5px}
+.product-buy-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.product-buy-actions .btn{width:100%;justify-content:center;padding:13px 8px;font-size:14.5px;white-space:nowrap;margin-top:0!important}
+.card .ph a{display:block;height:100%}
+@media(max-width:560px){
+ .sticky-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .sticky-cta .btn{width:100%;justify-content:center;padding:12px 6px;font-size:13.5px;white-space:nowrap}
+ .card-actions .btn{font-size:12.5px;padding:10px 5px}
+ .product-buy-actions .btn{font-size:13.5px;padding:12px 5px}
+}

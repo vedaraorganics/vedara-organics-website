@@ -180,13 +180,27 @@ function orderWA(product){
   if(overlay)overlay.onclick=closeDrawers;
   document.querySelectorAll('[data-close-drawer]').forEach(function(b){b.onclick=closeDrawers;});
   addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawers();});
-  document.querySelectorAll('.add-cart').forEach(function(btn){
+  document.querySelectorAll('.add-cart,.buy-now').forEach(function(btn){
     btn.onclick=function(){addToCart({id:btn.dataset.cartId,name:btn.dataset.cartName,variant:btn.dataset.cartVariant,price:Number(btn.dataset.cartPrice),qty:1});};
   });
-  document.querySelectorAll('.add-selected-pack').forEach(function(btn){
+  document.querySelectorAll('.add-selected-pack,.buy-selected-pack').forEach(function(btn){
     btn.onclick=function(){
       var selected=document.querySelector('.pack-opt.sel')||document.querySelector('.pack-opt');
       if(!selected)return;
+      if(btn.classList.contains('buy-selected-pack')){
+        var get=function(id){var el=document.getElementById(id);return el?el.value.trim():'';};
+        if(get('name')||get('mobile')||get('address')||get('pincode')){
+          var details={name:get('name'),mobile:cleanMobile(get('mobile')),address:get('address'),pincode:get('pincode')};
+          var fail=function(id,msg){var el=document.getElementById(id);alert(msg);if(el)el.focus();};
+          if(details.name.length<3)return fail('name','Please enter your full name.');
+          if(!/^[6-9]\d{9}$/.test(details.mobile))return fail('mobile','Please enter a valid 10-digit mobile number.');
+          if(details.address.length<10)return fail('address','Please enter your complete delivery address.');
+          if(!/^\d{6}$/.test(details.pincode))return fail('pincode','Please enter a valid 6-digit pincode.');
+          profile=details;write(PROFILE_KEY,profile);fillProfileFields();
+          var pay=document.getElementById('payment'),cartPay=document.getElementById('cartPayment');
+          if(pay&&cartPay)cartPay.value=pay.value.indexOf('COD')>-1?'Cash on Delivery (COD)':'UPI / Prepaid';
+        }
+      }
       addToCart({id:btn.dataset.productSlug+'-'+selected.dataset.packCount+'-pack',name:btn.dataset.productName,variant:selected.dataset.packLabel,price:Number(selected.dataset.packPrice),qty:1});
     };
   });
