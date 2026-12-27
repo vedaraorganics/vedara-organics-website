@@ -552,3 +552,13 @@ body.drawer-open{overflow:hidden}
 .login-gate b{font-size:15px}.login-gate p{font-size:13px;color:#5b6b60;margin:5px 0 11px}
 .login-gate .btn{width:100%;justify-content:center;padding:11px 10px}
 .checkout-locked{background:#8aa293!important;box-shadow:none!important}
+
+/* My Orders 2026-12-27 */
+.menu-orders{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:0}
+.my-orders{margin:18px 0 4px}.my-orders h3{font-size:17px;margin:0 0 10px}
+.orders-empty{font-size:13.5px;color:var(--mut);background:#f3f7f2;border-radius:14px;padding:13px}
+.order-card{border:1.5px solid #dfe9df;border-radius:16px;padding:14px;margin-bottom:11px;background:#fbfdfb}
+.order-card p{font-size:13.5px;color:#43584b;margin:8px 0;line-height:1.55}
+.order-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.order-status{font-size:11.5px;font-weight:800;color:#7a5b00;background:#fff1bd;border-radius:999px;padding:4px 9px}
+.order-track{width:100%;justify-content:center;padding:10px;font-size:13px;margin-top:4px}

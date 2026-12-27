@@ -83,7 +83,7 @@ function orderWA(product){
 
 /* Cart + customer profile (saved only in this browser) */
 (function(){
-  var CART_KEY='vedara_cart_v1',PROFILE_KEY='vedara_profile_v1';
+  var CART_KEY='vedara_cart_v1',PROFILE_KEY='vedara_profile_v1',ORDERS_KEY='vedara_orders_v1';
   function read(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback;}catch(e){return fallback;}}
   function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch(e){}}
   function remove(key){try{localStorage.removeItem(key);}catch(e){}}
@@ -96,6 +96,7 @@ function orderWA(product){
     return {id:String(i.id),name:String(i.name),variant:String(i.variant||''),price:Math.round(Number(i.price)),qty:Math.min(20,Math.max(1,Math.round(Number(i.qty))))};
   });
   var profile=read(PROFILE_KEY,{})||{};
+  var orders=read(ORDERS_KEY,[]);if(!Array.isArray(orders))orders=[];
   var overlay=document.getElementById('drawerOverlay');
   var cartDrawer=document.getElementById('cartDrawer');
   var profileDrawer=document.getElementById('profileDrawer');
@@ -122,6 +123,22 @@ function orderWA(product){
     if(meta)meta.textContent=profile.mobile?('+91 '+profile.mobile+(profile.pincode?' • Pincode '+profile.pincode:'')):'Save your details for faster checkout.';
     if(avatar)avatar.textContent=profile.name?profile.name.trim().charAt(0).toUpperCase():'👤';
   }
+  function saveOrders(){write(ORDERS_KEY,orders);}
+  function renderOrders(){
+    var list=document.getElementById('ordersList'),count=document.getElementById('profileOrdersCount');
+    if(count)count.textContent=orders.length?('('+orders.length+')'):'';
+    if(!list)return;
+    if(!orders.length){list.innerHTML='<p class="orders-empty">Abhi koi order nahi hai. Order place karne ke baad yahan dikhega.</p>';return;}
+    list.innerHTML=orders.map(function(o){
+      var items=o.items.map(function(i){return esc(i.name)+' — '+esc(i.variant)+' × '+i.qty;}).join('<br>');
+      var track='Hello Vedara Organics! Please share tracking status for my order '+o.id+' (Total '+money(o.total)+').';
+      return '<article class="order-card"><div class="order-top"><b>'+esc(o.id)+'</b><span class="order-status">'+esc(o.status)+'</span></div>'+
+      '<p>'+items+'</p><p><b>Total: '+money(o.total)+'</b> • '+esc(o.payment)+'<br>'+esc(o.date)+'</p>'+
+      '<a class="btn gold order-track" href="https://wa.me/917027690991?text='+encodeURIComponent(track)+'" target="_blank" rel="noopener">💬 Track on WhatsApp</a></article>';
+    }).join('');
+  }
+  function openMyOrders(){fillProfileFields();renderCart();renderOrders();openDrawer(profileDrawer);
+    var el=document.getElementById('myOrders');if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});},80);}
   var pendingCheckout=false;
   function profileComplete(){
     return !!(profile&&profile.name&&profile.name.trim().length>=3&&/^[6-9]\d{9}$/.test(cleanMobile(profile.mobile||''))&&profile.address&&profile.address.trim().length>=10&&/^\d{6}$/.test(profile.pincode||''));
@@ -221,6 +238,10 @@ function orderWA(product){
   if(clearCart)clearCart.onclick=function(){cart=[];saveCart();renderCart();showToast('Cart cleared');};
   var completeProfileBtn=document.getElementById('completeProfileBtn');
   if(completeProfileBtn)completeProfileBtn.onclick=function(){pendingCheckout=true;fillProfileFields();openDrawer(profileDrawer);};
+  var menuOrdersBtn=document.getElementById('menuOrdersBtn');
+  if(menuOrdersBtn)menuOrdersBtn.onclick=openMyOrders;
+  var profileOrdersBtn=document.getElementById('profileOrdersBtn');
+  if(profileOrdersBtn)profileOrdersBtn.onclick=openMyOrders;
   var profileCartBtn=document.getElementById('profileCartBtn');
   if(profileCartBtn)profileCartBtn.onclick=function(){fillProfileFields();renderCart();openDrawer(cartDrawer);};
   function validateDetails(prefix){
@@ -256,12 +277,21 @@ function orderWA(product){
     profile=details;write(PROFILE_KEY,profile);fillProfileFields();
     var subtotal=cartSubtotal(),pay=payment?payment.value:'UPI / Prepaid';
     var delivery=pay.indexOf('COD')>-1&&subtotal<999?79:0;
-    var lines=['Hello Vedara Organics! I would like to order:',''];
+    var now=new Date(),pad=function(n){return String(n).padStart(2,'0');};
+    var orderId='VO-'+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+    var order={id:orderId,date:now.toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),
+      items:cart.map(function(i){return {name:i.name,variant:i.variant,qty:i.qty,price:i.price};}),
+      subtotal:subtotal,delivery:delivery,total:subtotal+delivery,payment:pay,
+      status:'Order Placed — Confirmation Pending',name:details.name,mobile:details.mobile,pincode:details.pincode};
+    orders.unshift(order);orders=orders.slice(0,20);saveOrders();
+    var lines=['Hello Vedara Organics! I would like to order:','Order ID: '+orderId,''];
     cart.forEach(function(i,index){lines.push((index+1)+'. '+i.name+' — '+i.variant+' × '+i.qty+' = '+money(i.price*i.qty));});
     lines.push('','Subtotal: '+money(subtotal),'Delivery: '+(delivery?money(delivery):'FREE'),'Total: '+money(subtotal+delivery),
       'Payment: '+pay,'','Name: '+details.name,'Mobile: '+details.mobile,'Address: '+details.address,'Pincode: '+details.pincode,'','Please confirm my order and delivery time.');
     window.open('https://wa.me/917027690991?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+    cart=[];saveCart();renderCart();renderOrders();
+    showToast('Order placed ✓ Cart clear ho gayi');
   };
   window.vedaraSaveProfile=function(details){profile=details;write(PROFILE_KEY,profile);fillProfileFields();};
-  fillProfileFields();renderCart();
+  fillProfileFields();renderCart();renderOrders();
 })();
